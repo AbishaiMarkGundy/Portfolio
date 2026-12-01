@@ -309,7 +309,7 @@ export const posts = [
       '## Put it on the plan',
       'Treating technical debt as a planning decision can be simple:',
       '**Write it down.** When you take a shortcut, record what you did, why you did it, and what a proper fix would look like. Do it while you still remember.',
-      '**Decide when.** Pick a date or a trigger, such as “before we add a second region” or “when this reaches a thousand users.” “Later” is not a plan.',
+      '**Decide when.** Pick a date or a trigger, such as “before we add a second region” or “within 2 sprints’ time.” “Later, when we have more time” is not a plan.',
       '**Save room for it.** If every hour goes to new features, the fix only happens when something fails. Put it on the roadmap next to everything else.',
       '**Know what can wait.** Some debt sits in code that nobody touches. Leaving it alone can be a good decision, as long as it is one you actually made.',
       '## It comes due either way',
