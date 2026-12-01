@@ -1,0 +1,43 @@
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import App from './App'
+import { site } from './portfolio'
+
+beforeEach(() => {
+  window.scrollTo = jest.fn()
+  Element.prototype.scrollIntoView = jest.fn()
+})
+
+const renderAt = (path) =>
+  render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
+
+test.each([
+  ['/', /building for scale/i],
+  ['/projects', /technical projects/i],
+  ['/about', /intersection of/i],
+  ['/garage', /four wheels/i],
+  ['/blog', /engineered insights/i],
+  ['/blog/designing-for-late-data', /late data/i],
+  ['/blog/technical-debt-is-a-financing-decision', /technical debt/i],
+  ['/blog/why-a-straight-six-is-smooth', /straight-six/i],
+  ['/blog/no-such-post', /missed a shift/i],
+  ['/nope', /missed a shift/i],
+])('%s renders its heading', (path, heading) => {
+  renderAt(path)
+  expect(screen.getByRole('heading', { level: 1, name: heading })).toBeTruthy()
+})
+
+test('home and about link to the resume', () => {
+  const { unmount } = renderAt('/')
+  expect(screen.getByRole('link', { name: 'Resume' }).getAttribute('href')).toBe(site.resume)
+  unmount()
+  renderAt('/about')
+  expect(screen.getByRole('link', { name: /download resume/i }).getAttribute('href')).toBe(site.resume)
+})
+
+test('garage shows photos, not illustrations', () => {
+  const { container } = renderAt('/garage')
+  expect(screen.getByRole('img', { name: 'BMW E36' })).toBeTruthy()
+  expect(screen.getByRole('img', { name: /ninja 400/i })).toBeTruthy()
+  expect(container.querySelector('.vehicle .art')).toBeNull()
+})
