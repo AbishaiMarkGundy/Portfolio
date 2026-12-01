@@ -100,7 +100,8 @@ const About = () => {
             <span className='eyebrow amber'>Off the Clock</span>
             <h2>In the Garage</h2>
             <p>
-              Away from software, it’s a BMW E36 and a Kawasaki Ninja 400.
+              I took a BMW E36 from sitting on the farm I grew up on, with a warped engine head, to
+              running on the road. I’ve also been making my Kawasaki Ninja 400 sportier.
             </p>
             <Link className='text-link' to='/garage'>Open the garage <Icon name='arrow' size={16} /></Link>
           </div>

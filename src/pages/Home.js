@@ -77,7 +77,7 @@ const Home = () => {
               <div className='card__body card__body--row'>
                 <div>
                   <span className='stamp'>Garage</span>
-                  <h3 className='amber'>{e36.name}</h3>
+                  <h3 className='amber'>The E36 Restoration</h3>
                   <p>{e36.text}</p>
                 </div>
                 <Link className='btn btn--outline' to='/garage#e36'>Open the garage</Link>

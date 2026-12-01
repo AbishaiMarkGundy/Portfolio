@@ -40,7 +40,7 @@ export const heroPanels = [
   {
     eyebrow: 'BMW E36',
     title: ['Straight-Six', 'State of Mind'],
-    text: 'Four wheels and an M52.',
+    text: 'From sitting on the farm to back on the road.',
     to: '/garage#e36',
     art: 'inlineSix',
     hoverPhoto: photos.e36,
@@ -167,7 +167,7 @@ export const garage = [
     id: 'e36',
     eyebrow: 'Four Wheels',
     name: 'BMW E36',
-    text: 'A silver E36 with BMW’s M52 straight-six.',
+    text: 'From sitting on the farm I grew up on to running on the road.',
     specs: [
       ['Chassis', 'E36'],
       ['Engine', 'M52 inline-six'],
@@ -177,6 +177,21 @@ export const garage = [
     art: 'inlineSix',
     photo: photos.e36,
     accent: 'amber',
+    storyTitle: 'Bringing It Back',
+    story: [
+      'This E36 was just sitting around on the farm I grew up on, with a warped engine head. Getting it back on the road meant going through it system by system.',
+      'I rebuilt the engine, the coolant system, and the fuel system, including the fuel injectors and fuel pumps.',
+      'The interior got the same treatment. I rebuilt the leather seats and the sunroof headliner.',
+      'Today it’s running and back on the road.',
+    ],
+    work: [
+      ['Engine', 'Rebuilt, after a warped head'],
+      ['Coolant system', 'Rebuilt'],
+      ['Fuel system', 'Rebuilt, including injectors and fuel pumps'],
+      ['Leather seats', 'Rebuilt'],
+      ['Sunroof headliner', 'Rebuilt'],
+      ['Status', 'Running and on the road'],
+    ],
   },
   {
     id: 'ninja',
@@ -192,6 +207,17 @@ export const garage = [
     art: 'tach',
     photo: photos.ninja,
     accent: 'green',
+    storyTitle: 'Making It Mine',
+    story: [
+      'Where the E36 was a rescue, the Ninja has been about making it look sportier. I replaced the exhaust and the windshield.',
+      'At the back, I did a rear fender delete for a sportier look and fitted sportier rear lights to match.',
+    ],
+    work: [
+      ['Exhaust', 'Replaced'],
+      ['Windshield', 'Replaced'],
+      ['Rear fender', 'Deleted for a sportier look'],
+      ['Rear lights', 'Sportier replacements'],
+    ],
   },
 ]
 

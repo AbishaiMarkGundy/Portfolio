@@ -27,6 +27,20 @@ const Garage = () => {
               ))}
             </dl>
           </div>
+          <div className='writeup'>
+            <div>
+              <h3>{vehicle.storyTitle}</h3>
+              {vehicle.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            <div>
+              <h3 className='eyebrow'>Work done</h3>
+              <dl className='worklog'>
+                {vehicle.work.map(([part, done]) => (
+                  <div key={part}><dt>{part}</dt><dd>{done}</dd></div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
       ))}
 

@@ -231,6 +231,13 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .specs div { padding: 12px 16px; border-radius: 2px; background: var(--card-high); }
 .specs dt { color: var(--dim); font: 400 0.72rem/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .specs dd { font: 500 1rem/1.4 var(--head); }
+.vehicle .writeup { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; background: var(--low); }
+.writeup > div { padding: 44px; }
+.writeup h3:not(.eyebrow) { font-size: 1.8rem; }
+.worklog { display: grid; gap: 8px; }
+.worklog div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 11px 16px; border-radius: 2px; background: var(--card); }
+.worklog dt { font: 500 1rem/1.5 var(--head); }
+.worklog dd { color: var(--muted); }
 
 /* Social and blog */
 .social { display: flex; align-items: center; gap: 20px; padding: 28px; transition: background 0.2s; }
@@ -280,7 +287,7 @@ main { min-height: 70vh; padding-top: var(--nav); }
 
 @media (max-width: 1000px) {
   .span-8, .span-4 { grid-column: span 12; }
-  .intro, .profile, .behind, .skills, .vehicle { grid-template-columns: minmax(0, 1fr); }
+  .intro, .profile, .behind, .skills, .vehicle, .vehicle .writeup { grid-template-columns: minmax(0, 1fr); }
   .intro, .profile, .behind { gap: 44px; }
   .portrait, .cv { max-width: 420px; }
   .vehicle:nth-of-type(even) .vehicle__media { order: 0; }
@@ -312,7 +319,9 @@ main { min-height: 70vh; padding-top: var(--nav); }
 
 @media (max-width: 520px) {
   .wrap { padding-left: 18px; padding-right: 18px; }
-  .facts { grid-template-columns: 1fr; }
+  .facts, .worklog div { grid-template-columns: 1fr; }
+  .worklog div { gap: 0; }
+  .writeup > div { padding: 26px; }
   .card__body, .vehicle .card__body, .cta { padding: 26px; }
   .project__media { height: 230px; }
   .behind__art .media { height: 190px; }
