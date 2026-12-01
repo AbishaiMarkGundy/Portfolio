@@ -181,14 +181,14 @@ export const garage = [
     story: [
       'This E36 was just sitting around on the farm I grew up on, with a warped engine head. Getting it back on the road meant going through it system by system.',
       'I rebuilt the engine, the coolant system, and the fuel system, including the fuel injectors and fuel pumps.',
-      'The interior got the same treatment. I rebuilt the leather seats and the sunroof headliner.',
+      'The interior got the same treatment. I redid the leather seats and rebuilt the sunroof headliner.',
       'Today it’s running and back on the road.',
     ],
     work: [
       ['Engine', 'Rebuilt, after a warped head'],
       ['Coolant system', 'Rebuilt'],
       ['Fuel system', 'Rebuilt, including injectors and fuel pumps'],
-      ['Leather seats', 'Rebuilt'],
+      ['Leather seats', 'Redone'],
       ['Sunroof headliner', 'Rebuilt'],
       ['Status', 'Running and on the road'],
     ],
