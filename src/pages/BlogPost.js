@@ -4,9 +4,15 @@ import formatDate from '../formatDate'
 import usePageTitle from '../usePageTitle'
 import NotFound from './NotFound'
 
+const Quote = ({ quote, cite, url }) => (
+  <figure>
+    <blockquote>{quote}</blockquote>
+    <figcaption><a href={url}>{cite}</a></figcaption>
+  </figure>
+)
+
 const Block = ({ text }) => {
   if (text.startsWith('## ')) return <h2>{text.slice(3)}</h2>
-  if (text.startsWith('> ')) return <blockquote>{text.slice(2)}</blockquote>
   return <p>{text}</p>
 }
 
@@ -17,7 +23,9 @@ const Article = ({ post }) => {
     <article className='wrap page article'>
       <span className='eyebrow amber'>{post.category} / {formatDate(post.date)}{post.sample && ' / Sample'}</span>
       <h1>{post.title}</h1>
-      {post.body.map((text) => <Block key={text} text={text} />)}
+      {post.body.map((block) => (
+        block.quote ? <Quote key={block.quote} {...block} /> : <Block key={block} text={block} />
+      ))}
       {post.sources && (
         <>
           <h2>Sources</h2>

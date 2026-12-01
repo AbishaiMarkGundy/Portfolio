@@ -36,6 +36,11 @@ test('home and about link to the resume', () => {
   expect(screen.getByRole('link', { name: /download resume/i }).getAttribute('href')).toBe(site.resume)
 })
 
+test('internet article links the DNS interview at the quoted moment', () => {
+  renderAt('/blog/www-ftp-and-ai')
+  expect(screen.getByRole('link', { name: /watch at 10:22/i }).getAttribute('href')).toBe('https://youtu.be/LT4iVeUoL18?t=622')
+})
+
 test('garage shows photos, not illustrations', () => {
   const { container } = renderAt('/garage')
   expect(screen.getByRole('img', { name: 'BMW E36' })).toBeTruthy()

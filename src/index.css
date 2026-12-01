@@ -259,7 +259,11 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .article h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
 .article h2 { margin-top: 48px; font-size: 1.7rem; }
 .article p { margin-top: 24px; font-size: 1.08rem; }
-.article blockquote { margin-top: 28px; padding: 4px 0 4px 24px; border-left: 3px solid var(--blue); font-size: 1.15rem; font-style: italic; }
+.article figure { margin: 30px 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--blue); }
+.article blockquote { font-size: 1.15rem; font-style: italic; }
+.article figcaption { margin-top: 12px; font: 400 0.85rem/1.5 var(--mono); }
+.article figcaption a { color: var(--amber); }
+.article figcaption a:hover { text-decoration: underline; }
 .sources { display: grid; gap: 10px; margin-top: 20px; padding-left: 18px; list-style: square; }
 .sources li::marker { color: var(--amber); }
 .sources a { color: var(--blue); overflow-wrap: anywhere; }
