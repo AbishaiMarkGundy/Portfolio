@@ -10,7 +10,7 @@ const about = {
   role: 'Full-Stack Developer',
   description:
     'I am  currently a software developer at General Motors. This website highlights my skillset and a few of the fantastic projects I have worked on. Please feel free to reach out to me! ',
-  resume: './Abishai_MarkGundy Resume.pdf',
+  resume: '/Abishai_MarkGundy_Resume.pdf',
   social: {
     linkedin: 'https://www.linkedin.com/in/abishaimg',
     github: 'https://github.com/AbishaiMarkGundy',
