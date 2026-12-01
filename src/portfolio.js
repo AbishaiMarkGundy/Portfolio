@@ -227,25 +227,47 @@ export const postCategories = [
   { name: 'Automotive', text: 'The E36, the Ninja, and how machines work.' },
 ]
 
-// Newest first. In `body`, a line starting with '## ' becomes a heading.
+// Newest first. In `body`, '## ' starts a heading and '> ' a block quote.
+// `sources` is an optional list of [label, url] pairs.
 // `sample: true` shows a "Sample" label; delete that line once a post is yours.
 export const posts = [
   {
-    slug: 'designing-for-late-data',
-    title: 'Late Data Is Normal Data',
+    slug: 'www-ftp-and-ai',
+    title: 'WWW, FTP, and the Server That Was Missing',
     date: '2026-11-30',
     category: 'Tech',
-    sample: true,
-    summary: 'Events from moving things arrive late, twice, or out of order. Designing for that up front beats patching it later.',
+    summary: 'The Internet learned to name its servers after what they do. If AI had been there at the start, every organization would have one more.',
     body: [
-      'Anything that moves loses signal. It drives into a parking garage, crosses a dead zone, or goes to sleep. When it reconnects, it sends everything it missed. A pipeline that assumes events arrive once and in order will be wrong on an ordinary day.',
-      '## Two clocks',
-      'Every event has a time it happened and a time you received it. Mixing them up is one of the easiest mistakes to make in streaming. If a digital twin stores the latest location by arrival time, an old message that shows up late can move a vehicle backward. Comparing event times before overwriting state fixes that.',
-      '## Ordering is local',
-      'Kafka preserves order within a partition, not across a topic. Keying by the thing you are modeling, such as a vehicle identifier, keeps its messages on one partition while the partition count stays the same. That gives you order as sent, which still may not be order as it happened.',
-      '## Make repeats harmless',
-      'Retries mean duplicates. The simplest defense is an idempotent write: processing the same event twice leaves the same state as processing it once. Setting a value by key is naturally repeatable. Adding to a counter is not, so it needs a record of what has already been counted.',
-      'None of this is exotic. It is a matter of deciding, before the first message arrives, what the system should do when the world does not cooperate.',
+      'Type www in front of a domain name and you are using a naming habit from the early Internet. A server was named for the job it did. If you wanted an organization’s files, you went to its FTP server. If you wanted its pages, you went to its WWW server. The name told you what was waiting on the other end.',
+      '## Three universities and a research institute',
+      'The story starts with ARPA, the Defense Department agency now called DARPA. In 1969 its experimental network, the ARPANET, connected its first four sites. Three were universities: UCLA, UC Santa Barbara, and the University of Utah. The fourth was the Stanford Research Institute.',
+      'A network like that is only as useful as what you can reach on it. In April 1971, Abhay Bhushan of MIT published RFC 114, “A File Transfer Protocol.” It described moving files between very different machines without having to learn each one’s conventions. That was the file server’s job, and FTP became its name.',
+      '## Then came the Web',
+      'The Web arrived much later, and not from DARPA. Tim Berners-Lee proposed it at CERN, the physics laboratory in Switzerland, in March 1989, and settled on its name while writing the code in 1990. He is careful about the distinction himself. Told that he invented the Internet, he answered, “Sorry, not me! I was lucky enough to invent the Web at the time when the Internet already existed.”',
+      'Asked about the name, he explained it this way:',
+      '> Looking for a name for a global hypertext system, an essential element I wanted to stress was its decentralized form allowing anything to link to anything. This form is mathematically a graph, or web. It was designed to be global of course.',
+      'The runners-up were “Mine of Information,” whose initials spell “me” in French, “The Information Mine,” which spells TIM, and “Information Mesh,” which he thought sounded too much like “mess.”',
+      'He also explained where the prefix came from. He suggested www.foo.com as an alias for the Web server “in line with existing Internet practice of ftp.foo.com for the FTP server and mail.foo.com for the smtp server.” One name per service, and each could move to its own machine as it grew.',
+      '## The server that was missing',
+      'Now imagine AI had been developed back then, alongside file transfer and hypertext. I think the pattern would have held. Every organization with an online presence would run three front doors: ftp.example.com for its files, www.example.com for its pages, and ai.example.com for its answers.',
+      'Maybe that last one would be si.example.com. Executive Order 14434, signed in September 2026, directs federal agencies to say “Super Intelligence” and “SI” in place of “Artificial Intelligence” and “AI.” It covers the executive branch, and for now it defines SI as the same technologies the law already calls artificial intelligence. Either way, the label names the service.',
+      'The label matters less than what it implies. A file server hands you a document. A Web server hands you a page. An AI server would take your question and answer on the organization’s behalf, from its own information, at an address it controls. Today that usually happens inside someone else’s product. Giving it a hostname would make it one more service the organization runs, open to anyone with a client that speaks the protocol.',
+      '## HTTP learned a new verb',
+      'The protocol is already moving in a direction that would suit that server. In June 2026 the IETF published RFC 10008, which adds a QUERY method to HTTP alongside GET, POST, PUT, DELETE, and the rest.',
+      'QUERY fills an old gap. GET is meant for reading, but the request has to fit in the URL, which is awkward for anything long and likely to end up in logs. POST can carry a large body, but it doesn’t tell anyone that the request is only a read. QUERY carries a body like POST while being declared safe and idempotent, so it can be retried automatically and its response can be cached.',
+      'That is close to the shape of a question put to an AI: a long input, an answer in return, and no intent to change anything on the server. It isn’t a perfect fit. Idempotent means that repeating the request has no additional intended effect, not that you get the same words back. And a request that asks an agent to act on your behalf, such as booking a flight, still belongs in a method like POST. But asking and acting deserve different verbs, and now HTTP has a better one for asking.',
+      '## Looking ahead',
+      'RFC 10008 was not written for AI, and no standard says organizations should run an ai or si host. This is where I think it leads. The early Internet grew because any organization could publish its own services under its own name, and anyone could reach them with an open protocol. We got file servers that way, and then Web servers.',
+      'The third kind of server is being built right now. I would like it to have an address.',
+    ],
+    sources: [
+      ['DARPA: ARPANET', 'https://www.darpa.mil/news/features/arpanet'],
+      ['RFC 114: A File Transfer Protocol (1971)', 'https://www.rfc-editor.org/rfc/rfc114'],
+      ['Tim Berners-Lee: the 1989 proposal', 'https://www.w3.org/History/1989/proposal.html'],
+      ['Tim Berners-Lee: Frequently asked questions', 'https://www.w3.org/People/Berners-Lee/FAQ.html'],
+      ['Tim Berners-Lee: Why “www.”?', 'https://www.w3.org/Provider/Style/www.html'],
+      ['RFC 10008: The HTTP QUERY Method (2026)', 'https://www.rfc-editor.org/rfc/rfc10008.html'],
+      ['Executive Order 14434', 'https://www.presidency.ucsb.edu/documents/executive-order-14434-inaugurating-the-era-super-intelligence'],
     ],
   },
   {

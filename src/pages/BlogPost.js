@@ -4,6 +4,12 @@ import formatDate from '../formatDate'
 import usePageTitle from '../usePageTitle'
 import NotFound from './NotFound'
 
+const Block = ({ text }) => {
+  if (text.startsWith('## ')) return <h2>{text.slice(3)}</h2>
+  if (text.startsWith('> ')) return <blockquote>{text.slice(2)}</blockquote>
+  return <p>{text}</p>
+}
+
 const Article = ({ post }) => {
   usePageTitle(post.title)
 
@@ -11,9 +17,15 @@ const Article = ({ post }) => {
     <article className='wrap page article'>
       <span className='eyebrow amber'>{post.category} / {formatDate(post.date)}{post.sample && ' / Sample'}</span>
       <h1>{post.title}</h1>
-      {post.body.map((block) => (
-        block.startsWith('## ') ? <h2 key={block}>{block.slice(3)}</h2> : <p key={block}>{block}</p>
-      ))}
+      {post.body.map((text) => <Block key={text} text={text} />)}
+      {post.sources && (
+        <>
+          <h2>Sources</h2>
+          <ul className='sources'>
+            {post.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}
+          </ul>
+        </>
+      )}
       <Link className='text-link' to='/blog'>All posts</Link>
     </article>
   )
