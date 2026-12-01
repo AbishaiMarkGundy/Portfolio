@@ -12,10 +12,12 @@ const Quote = ({ quote, cite, url }) => (
 )
 
 const formatText = (text) =>
-  text.split(/(\[[^\]]+\]\(https:[^)]+\)|\*\*[^*]+\*\*)/).map((part) => {
+  text.split(/(\[[^\]]+\]\((?:https:|\/)[^)]+\)|\*\*[^*]+\*\*)/).map((part) => {
     if (part.startsWith('**')) return <strong key={part}>{part.slice(2, -2)}</strong>
-    const link = part.match(/^\[([^\]]+)\]\((https:[^)]+)\)$/)
-    return link ? <a key={part} href={link[2]}>{link[1]}</a> : part
+    const link = part.match(/^\[([^\]]+)\]\(((?:https:|\/)[^)]+)\)$/)
+    if (!link) return part
+    const [, label, url] = link
+    return url.startsWith('/') ? <Link key={part} to={url}>{label}</Link> : <a key={part} href={url}>{label}</a>
   })
 
 const Block = ({ text }) => {

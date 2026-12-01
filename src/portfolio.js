@@ -228,7 +228,8 @@ export const postCategories = [
 ]
 
 // Newest first. In `body`, '## ' starts a heading and { quote, cite, url } is a
-// block quote with a linked attribution. Links: [label](https://url).
+// block quote with a linked attribution. Links: [label](https://url) or
+// [label](/page).
 // **bold** works in paragraphs.
 // `sources` is an optional list of [label, url] pairs.
 // `sample: true` shows a "Sample" label; delete that line once a post is yours.
@@ -290,24 +291,6 @@ export const posts = [
     ],
   },
   {
-    slug: 'why-a-straight-six-is-smooth',
-    title: 'Why a Straight-Six Is So Smooth',
-    date: '2026-11-30',
-    category: 'Automotive',
-    sample: true,
-    summary: 'The engine under the hood of an E36 owes its feel to geometry. Here is what the animation on the home page is showing.',
-    body: [
-      'Look at the straight-six animation on the home page and you will notice the pistons move in pairs: 1 with 6, 2 with 5, and 3 with 4. That symmetry is the reason the layout has its reputation.',
-      '## Forces that cancel',
-      'A moving piston has to be stopped and turned around twice every revolution, which shakes the engine. In a straight-six, the three pairs of crank throws are spaced 120 degrees apart. Add up the forces, both at crank speed (primary) and at twice crank speed (secondary), and they sum to zero.',
-      'The rocking motions cancel too, because the front half of the crankshaft mirrors the back half. A typical inline-four is left with a secondary vibration, which is why many larger ones carry balance shafts.',
-      '## Evenly spaced pulses',
-      'A four-stroke cylinder fires once every two revolutions, or 720 degrees. Six cylinders divide that into one firing every 120 degrees. The M52 fires 1-5-3-6-2-4, so consecutive pulses never come from neighboring cylinders.',
-      '## The trade-off',
-      'All of this takes length. Six cylinders in a row need a long block and a long crankshaft, which is hard to package sideways in a front-wheel-drive car. In a rear-wheel-drive car with a long hood, it fits.',
-    ],
-  },
-  {
     slug: 'technical-debt-is-a-planning-decision',
     title: 'Technical Debt Is a Planning Decision',
     date: '2026-10-30',
@@ -333,6 +316,38 @@ export const posts = [
       '## It comes due either way',
       'Skipping this planning can feel like saving time. You are really giving up control over when the work happens. The outage, the missed deadline, or the feature you can no longer build will choose the date for you, and it will not be a convenient one.',
       'Address it sooner, or it will be addressing you in the future.',
+    ],
+  },
+  {
+    slug: 'whats-next-for-the-e36',
+    title: 'What’s Next for the E36?',
+    date: '2026-09-30',
+    category: 'Automotive',
+    summary: 'The E36 is back on the road. Next up: motor mounts, coilovers, and individual throttle bodies.',
+    body: [
+      'My E36 went from sitting around on the farm I grew up on, with a warped engine head, to running on the road. Getting there meant rebuilding the engine, the coolant system, and the fuel system. You can read about that in [the garage](/garage#e36).',
+      'So what’s next? Three things are on my list: motor mounts that need much love, upgraded coilovers, and the biggest job of the three, an individual throttle body kit.',
+      '## Motor mounts: the one it needs',
+      'Motor mounts hold the engine in place and soak up its vibration. They are not glamorous, but everything the engine does passes through them. When they wear out, the engine can move around more than it should, and you can get vibration and clunks in the cabin.',
+      'Mine need replacing, so the real question is what to replace them with. Factory-style mounts keep the car comfortable. Stiffer polyurethane mounts hold the engine more firmly, but you feel more of it in the cabin. Solid mounts hold it firmest of all, and they make the most sense on a track car.',
+      '## Coilovers: the one I’ll feel',
+      'A coilover pairs the spring and the damper into one adjustable unit. Depending on the kit, you can set the ride height and change how firmly the car reacts to bumps and body roll.',
+      'The E36 has a small twist. From the factory, the front uses a MacPherson strut with the spring around it, while the rear keeps the spring and the shock separate. So part of choosing an E36 kit is deciding whether to keep that rear layout or change it.',
+      'Lower and stiffer is easy to buy. Better is harder. A good setup makes the car feel planted without punishing everyone inside, and it needs an alignment once the new parts are on.',
+      '## Individual throttle bodies: the big one',
+      'An M52 normally breathes through one throttle body that feeds all six cylinders. An individual throttle body kit, or ITBs, moves the throttles much closer to the cylinders, with a separate throat for each one.',
+      'The appeal is response and sound. With less air sitting between the throttle and the engine, it can react faster to your right foot, and the intake noise is a big part of the fun. There is BMW history here too: the European E36 M3 came with individual throttle bodies from the factory.',
+      'It is also the hardest job of the three. The throttles have to open together evenly. The engine management has to be retuned for a very different way of taking in air. Even the brakes are part of the plan, because the brake booster relies on engine vacuum, and ITBs change how much there is to work with.',
+      '## Where to start',
+      'The exciting order is throttle bodies first. The sensible order is the opposite.',
+      'Motor mounts come first because mine need it, and it makes little sense to add a sharper throttle to an engine that can move around. Coilovers come next, so the car can make better use of what the engine does. The throttle bodies come last, when the rest of the car is ready for them.',
+      'It took a lot of work to get this car back on the road. Now I get to make it even better.',
+    ],
+    sources: [
+      ['FCP Euro: How to install E36 coilovers', 'https://www.fcpeuro.com/blog/how-to-install-bmw-e36-coilovers'],
+      ['HP Academy: Factory-fitted ITB engines', 'https://hpacademy.com/blog/the-complete-list-of-factory-fitted-itb-engines'],
+      ['Jenvey: BMW M52 throttle body kit', 'https://www.jenvey.co.uk/throttle-body-kits/bmw/bmw-m52-6-cly-tbp45-kit-ckb02-kit'],
+      ['Turner Motorsport: E36 engine mounts', 'https://www.turnermotorsport.com/BMW-E36-Parts/c-537-bmw-engine-mounts'],
     ],
   },
 ]
