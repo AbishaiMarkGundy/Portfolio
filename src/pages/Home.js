@@ -92,7 +92,7 @@ const Home = () => {
           {posts.length > 0 && (
             <div className='stack'>
               <span className='eyebrow blue'>Perspective</span>
-              <h2>Latest Thoughts</h2>
+              <h2>Under the Hood with AMG</h2>
               <PostList posts={posts.slice(0, 3)} />
             </div>
           )}

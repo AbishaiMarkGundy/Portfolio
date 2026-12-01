@@ -236,7 +236,7 @@ export const postCategories = [
 export const posts = [
   {
     slug: 'www-ftp-and-ai',
-    title: 'WWW, FTP, and the Server That Was Missing',
+    title: 'What Comes After WWW?',
     date: '2026-11-30',
     category: 'Tech',
     summary: 'The early Internet named its servers after what they did. If AI had been around back then, I think we would all have one more.',

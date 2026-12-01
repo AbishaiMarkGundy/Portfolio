@@ -19,7 +19,7 @@ const Blog = () => {
       {posts.length > 0 ? (
         <section className='stack'>
           <div className='section__head'>
-            <h2 className='upper'>Latest Logs</h2>
+            <h2 className='upper'>Under the Hood with AMG</h2>
             <div className='filters'>
               {['All', ...postCategories.map(({ name }) => name)].map((name) => (
                 <button key={name} type='button' aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>
