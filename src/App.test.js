@@ -19,8 +19,8 @@ test.each([
   ['/blog', /engineered insights/i],
   ['/blog/www-ftp-and-ai', /server that was missing/i],
   ['/blog/designing-for-late-data', /missed a shift/i],
-  ['/blog/technical-debt-is-a-financing-decision', /technical debt/i],
-  ['/blog/why-a-straight-six-is-smooth', /straight-six/i],
+  ['/blog/technical-debt-is-a-planning-decision', /planning decision/i],
+  ['/blog/whats-next-for-the-e36', /next for the e36/i],
   ['/blog/no-such-post', /missed a shift/i],
   ['/nope', /missed a shift/i],
 ])('%s renders its heading', (path, heading) => {
