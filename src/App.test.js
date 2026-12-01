@@ -19,7 +19,7 @@ test.each([
   ['/blog', /engineered insights/i],
   ['/blog/www-ftp-and-ai', /server that was missing/i],
   ['/blog/designing-for-late-data', /missed a shift/i],
-  ['/blog/technical-debt-is-a-financing-decision', /technical debt/i],
+  ['/blog/technical-debt-is-a-planning-decision', /planning decision/i],
   ['/blog/why-a-straight-six-is-smooth', /straight-six/i],
   ['/blog/no-such-post', /missed a shift/i],
   ['/nope', /missed a shift/i],

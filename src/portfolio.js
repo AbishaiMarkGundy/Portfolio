@@ -229,6 +229,7 @@ export const postCategories = [
 
 // Newest first. In `body`, '## ' starts a heading and { quote, cite, url } is a
 // block quote with a linked attribution. Links: [label](https://url).
+// **bold** works in paragraphs.
 // `sources` is an optional list of [label, url] pairs.
 // `sample: true` shows a "Sample" label; delete that line once a post is yours.
 export const posts = [
@@ -289,21 +290,31 @@ export const posts = [
     ],
   },
   {
-    slug: 'technical-debt-is-a-financing-decision',
-    title: 'Technical Debt Is a Financing Decision',
+    slug: 'technical-debt-is-a-planning-decision',
+    title: 'Technical Debt Is a Planning Decision',
     date: '2026-11-30',
     category: 'MBA',
-    sample: true,
-    summary: 'Engineers call it messy code. Finance has better questions: what did we borrow, at what rate, and what did it buy?',
+    summary: 'You will deal with technical debt either way. The real choice is whether you do it on your schedule or on its schedule.',
     body: [
-      'Technical debt is often described as a failure of discipline. The metaphor is more useful when taken literally. Borrowing is neither good nor bad. It depends on the terms and on what you do with the money.',
-      '## Know the principal and the interest',
-      'The principal is the cost of doing the work properly later. The interest is what the shortcut costs every week until then: slower changes, more incidents, longer onboarding. A shortcut in code nobody touches charges almost no interest. The same shortcut in a file everyone edits can be very expensive.',
-      '## Ask what it bought',
-      'Shipping early to learn whether customers want something can be a sound use of debt. If the answer is no, you throw the code away and never repay the principal. Taking on the same debt for a feature you already know is permanent is harder to justify.',
-      '## Compare it with the alternatives',
-      'Paying debt down competes with every other use of the team’s time. Asking for a cleanup because the code is ugly rarely wins. Estimating the hours lost each month, and the cost to stop losing them, turns it into an investment that can be compared with a new feature.',
-      'The numbers will be rough. Writing them down still changes the conversation from taste to trade-offs.',
+      'Every team has a list of things it will fix later. A workaround here, a hard-coded value there, a service everyone is afraid to touch. We call it technical debt and talk about it like a coding problem. I think it is a planning problem.',
+      'The shortcut itself is rarely the mistake. Sometimes it is the right call to get something out the door. The mistake is not deciding when you will come back to it.',
+      '## Nothing is more permanent than a short-term fix',
+      'A short-term fix works, and that is the trouble. Once the pressure is off, there is always something more urgent to do. Then other code starts to depend on it. A new feature is built around it. The people who remember why it was done that way move on to other work.',
+      'Before long, the temporary fix is part of the foundation. Nobody chose to make it permanent. Nobody planned to replace it, either, and that had the same result.',
+      '## Timing decides the solution',
+      'When you address technical debt shapes how well you can address it.',
+      'Wait until something breaks, and you are working against the clock. You cannot rethink the design, because too much is built on top of it and people need it working now. So you shoehorn in whatever fits. It solves today’s problem, and it often becomes the next short-term fix.',
+      'Plan for it early, and you have choices. You can ask what the system will need to do next year, not just this week. You can compare designs, test them, and move over in small steps. That is how you get a well-designed solution that lasts.',
+      'It can be the same team working on the same problem. The difference is when they started.',
+      '## Put it on the plan',
+      'Treating technical debt as a planning decision can be simple:',
+      '**Write it down.** When you take a shortcut, record what you did, why you did it, and what a proper fix would look like. Do it while you still remember.',
+      '**Decide when.** Pick a date or a trigger, such as “before we add a second region” or “when this reaches a thousand users.” “Later” is not a plan.',
+      '**Save room for it.** If every hour goes to new features, the fix only happens when something fails. Put it on the roadmap next to everything else.',
+      '**Know what can wait.** Some debt sits in code that nobody touches. Leaving it alone can be a good decision, as long as it is one you actually made.',
+      '## It comes due either way',
+      'Skipping this planning can feel like saving time. You are really giving up control over when the work happens. The outage, the missed deadline, or the feature you can no longer build will choose the date for you, and it will not be a convenient one.',
+      'Address it sooner, or it will be addressing you in the future.',
     ],
   },
   {
