@@ -227,25 +227,65 @@ export const postCategories = [
   { name: 'Automotive', text: 'The E36, the Ninja, and how machines work.' },
 ]
 
-// Newest first. In `body`, a line starting with '## ' becomes a heading.
+// Newest first. In `body`, '## ' starts a heading and { quote, cite, url } is a
+// block quote with a linked attribution. Links: [label](https://url).
+// `sources` is an optional list of [label, url] pairs.
 // `sample: true` shows a "Sample" label; delete that line once a post is yours.
 export const posts = [
   {
-    slug: 'designing-for-late-data',
-    title: 'Late Data Is Normal Data',
+    slug: 'www-ftp-and-ai',
+    title: 'WWW, FTP, and the Server That Was Missing',
     date: '2026-11-30',
     category: 'Tech',
-    sample: true,
-    summary: 'Events from moving things arrive late, twice, or out of order. Designing for that up front beats patching it later.',
+    summary: 'The early Internet named its servers after what they did. If AI had been around back then, I think we would all have one more.',
     body: [
-      'Anything that moves loses signal. It drives into a parking garage, crosses a dead zone, or goes to sleep. When it reconnects, it sends everything it missed. A pipeline that assumes events arrive once and in order will be wrong on an ordinary day.',
-      '## Two clocks',
-      'Every event has a time it happened and a time you received it. Mixing them up is one of the easiest mistakes to make in streaming. If a digital twin stores the latest location by arrival time, an old message that shows up late can move a vehicle backward. Comparing event times before overwriting state fixes that.',
-      '## Ordering is local',
-      'Kafka preserves order within a partition, not across a topic. Keying by the thing you are modeling, such as a vehicle identifier, keeps its messages on one partition while the partition count stays the same. That gives you order as sent, which still may not be order as it happened.',
-      '## Make repeats harmless',
-      'Retries mean duplicates. The simplest defense is an idempotent write: processing the same event twice leaves the same state as processing it once. Setting a value by key is naturally repeatable. Adding to a counter is not, so it needs a record of what has already been counted.',
-      'None of this is exotic. It is a matter of deciding, before the first message arrives, what the system should do when the world does not cooperate.',
+      'Ever wonder why web addresses start with WWW? It goes back to a simple habit: people named a server after the job it did. Need a file? Go to the FTP server. Need a web page? Go to the WWW server. The name told you what you would find there.',
+      '## Where it started',
+      'The story begins with ARPA, the Defense Department agency we now call DARPA. In 1969, its experimental network, the ARPANET, connected its first four sites. Three were universities: UCLA, UC Santa Barbara, and the University of Utah. The fourth was the Stanford Research Institute.',
+      'Once computers could talk to each other, people needed a way to share files. The trouble was that every machine worked differently. In 1971, Abhay Bhushan of MIT proposed a fix called the File Transfer Protocol, or FTP. It let you move files between computers without learning how each one worked.',
+      '## Then came the Web',
+      'The Web came much later, and it did not come from DARPA. Tim Berners-Lee proposed it in 1989 at CERN, the physics lab in Switzerland. He picked the name in 1990 while writing the code.',
+      'People often mix up the Web and the Internet. When told that he invented the Internet, he answered, “Sorry, not me! I was lucky enough to invent the Web at the time when the Internet already existed.”',
+      'So why call it the World Wide Web? Here is how he explained it:',
+      {
+        quote: 'Looking for a name for a global hypertext system, an essential element I wanted to stress was its decentralized form allowing anything to link to anything. This form is mathematically a graph, or web. It was designed to be global of course.',
+        cite: 'Tim Berners-Lee, W3C FAQ',
+        url: 'https://www.w3.org/People/Berners-Lee/FAQ.html',
+      },
+      'In other words, anything could link to anything, anywhere in the world. He had a few other names in mind first. “Mine of Information” shortened to MOI, which is French for “me.” “The Information Mine” shortened to TIM, his own name. And “Information Mesh” sounded too much like “mess.”',
+      '## Why put WWW in front?',
+      'The names we type are looked up by a system called DNS, which Paul Mockapetris introduced in 1983. In an interview with Ryan Peterman, he was asked what the WWW is and why it is there:',
+      {
+        quote: 'Well, what happened was that there were different things. There was email, there was what was called File Transfer Protocol, and there is also the web. So the idea was that if you had an identity, let’s say we’re talking about Stanford, Stanford has Stanford.edu. Okay, well, they get to create names under that. And what we’re going to do is we’re going to say as a convention, if you want to talk to the web server for Stanford, you put a www in front of Stanford.edu.',
+        cite: 'Paul Mockapetris, creator of DNS (watch at 10:22)',
+        url: 'https://youtu.be/LT4iVeUoL18?t=622',
+      },
+      'Berners-Lee remembers it the same way. He suggested WWW to match names people were already using, like FTP for files and MAIL for email. One organization, with one name for each thing it offered.',
+      '## What if AI had been there too?',
+      'Now imagine AI had been invented back then. I think it would have gotten a name too. Every organization online would have four: FTP.example.com for files, MAIL.example.com for email, WWW.example.com for web pages, and AI.example.com for answers.',
+      'Or maybe it would be SI.example.com. In September 2026, Executive Order 14434 told federal agencies to say “Super Intelligence,” or SI, instead of “Artificial Intelligence,” or AI. The order only covers the executive branch, and for now it uses SI to mean the same technology. AI or SI, the idea is the same.',
+      'Think about what each server gives you. A file server gives you a file. A web server gives you a page. An AI server would give you an answer, straight from the organization, using its own information, at its own address. Today, you usually get that answer through some other company’s product.',
+      '## HTTP just got a new way to ask',
+      'HTTP is the language browsers and web servers use to talk. You may know its basic commands: GET to read something, POST to send something, PUT to replace it, and DELETE to remove it. In June 2026, it got a new one: QUERY.',
+      'Why add another? With GET, your whole request usually goes in the web address, which is a bad fit for a long question. With POST, you can send as much as you need, but nothing says you are only asking and not changing anything. QUERY gives you both. You can send a long question and make it clear that you are only asking. That also makes it safe to retry if the connection drops, and the answer can be saved and reused.',
+      'That sounds a lot like asking an AI a question. It is not a perfect match, since an AI can answer the same question differently each time. And if you want an AI to do something, like book a flight, that is still a job for a command like POST. But for asking, QUERY is a better fit than what we had before.',
+      '## Where this could go',
+      'To be fair, QUERY was not made for AI, and there is no rule that says anyone needs an AI or SI server. The old naming habit has faded too. In the same interview, Mockapetris says the idea of separate machines, with FTP in front of the name, “kind of died out.” These days, people mostly just talk to web servers. An AI server might end up as one more thing the web server does.',
+      'But I think the original idea is worth keeping. The Internet grew because any organization could put its own services online, under its own name, for anyone to reach. First it was files. Then it was web pages.',
+      'On its October 2026 earnings call, Google said its search revenue was still growing, but more slowly. One reason it gave was that more people are searching with AI Mode, which earns Google less money per search today. As more and more people rely on AI systems to query the internet on their behalf, we will likely need a protocol and interface that makes it more efficient for AI agents to communicate with webpages, gather the information they need, and report back to the users faster. Is that the form of MCPs or [UTCPs](https://www.utcp.io/) for every website? A ton of API calls listed out per website? A brand new protocol? I have absolutely no idea, but I’m excited to find out.',
+    ],
+    sources: [
+      ['DARPA: ARPANET', 'https://www.darpa.mil/news/features/arpanet'],
+      ['RFC 114: A File Transfer Protocol (1971)', 'https://www.rfc-editor.org/rfc/rfc114'],
+      ['Video: The Story Behind Creating DNS, Paul Mockapetris with Ryan Peterman', 'https://youtu.be/LT4iVeUoL18?t=622'],
+      ['Interview transcript', 'https://www.developing.dev/p/e071-paul-mockapetris'],
+      ['RFC 882: Domain Names, Concepts and Facilities (1983)', 'https://www.rfc-editor.org/rfc/rfc882'],
+      ['Tim Berners-Lee: the 1989 proposal', 'https://www.w3.org/History/1989/proposal.html'],
+      ['Tim Berners-Lee: Frequently asked questions', 'https://www.w3.org/People/Berners-Lee/FAQ.html'],
+      ['Tim Berners-Lee: Why “www.”?', 'https://www.w3.org/Provider/Style/www.html'],
+      ['RFC 10008: The HTTP QUERY Method (2026)', 'https://www.rfc-editor.org/rfc/rfc10008.html'],
+      ['Alphabet Q3 2026 earnings call transcript', 'https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/'],
+      ['Executive Order 14434', 'https://www.presidency.ucsb.edu/documents/executive-order-14434-inaugurating-the-era-super-intelligence'],
     ],
   },
   {

@@ -4,6 +4,24 @@ import formatDate from '../formatDate'
 import usePageTitle from '../usePageTitle'
 import NotFound from './NotFound'
 
+const Quote = ({ quote, cite, url }) => (
+  <figure>
+    <blockquote>{quote}</blockquote>
+    <figcaption><a href={url}>{cite}</a></figcaption>
+  </figure>
+)
+
+const withLinks = (text) =>
+  text.split(/(\[[^\]]+\]\(https:[^)]+\))/).map((part) => {
+    const link = part.match(/^\[([^\]]+)\]\((https:[^)]+)\)$/)
+    return link ? <a key={part} href={link[2]}>{link[1]}</a> : part
+  })
+
+const Block = ({ text }) => {
+  if (text.startsWith('## ')) return <h2>{text.slice(3)}</h2>
+  return <p>{withLinks(text)}</p>
+}
+
 const Article = ({ post }) => {
   usePageTitle(post.title)
 
@@ -12,8 +30,16 @@ const Article = ({ post }) => {
       <span className='eyebrow amber'>{post.category} / {formatDate(post.date)}{post.sample && ' / Sample'}</span>
       <h1>{post.title}</h1>
       {post.body.map((block) => (
-        block.startsWith('## ') ? <h2 key={block}>{block.slice(3)}</h2> : <p key={block}>{block}</p>
+        block.quote ? <Quote key={block.quote} {...block} /> : <Block key={block} text={block} />
       ))}
+      {post.sources && (
+        <>
+          <h2>Sources</h2>
+          <ul className='sources'>
+            {post.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}
+          </ul>
+        </>
+      )}
       <Link className='text-link' to='/blog'>All posts</Link>
     </article>
   )

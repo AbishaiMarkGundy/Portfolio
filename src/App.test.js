@@ -17,7 +17,8 @@ test.each([
   ['/about', /intersection of/i],
   ['/garage', /four wheels/i],
   ['/blog', /engineered insights/i],
-  ['/blog/designing-for-late-data', /late data/i],
+  ['/blog/www-ftp-and-ai', /server that was missing/i],
+  ['/blog/designing-for-late-data', /missed a shift/i],
   ['/blog/technical-debt-is-a-financing-decision', /technical debt/i],
   ['/blog/why-a-straight-six-is-smooth', /straight-six/i],
   ['/blog/no-such-post', /missed a shift/i],
@@ -33,6 +34,12 @@ test('home and about link to the resume', () => {
   unmount()
   renderAt('/about')
   expect(screen.getByRole('link', { name: /download resume/i }).getAttribute('href')).toBe(site.resume)
+})
+
+test('internet article links the DNS interview at the quoted moment', () => {
+  renderAt('/blog/www-ftp-and-ai')
+  expect(screen.getByRole('link', { name: /watch at 10:22/i }).getAttribute('href')).toBe('https://youtu.be/LT4iVeUoL18?t=622')
+  expect(screen.getByRole('link', { name: 'UTCPs' }).getAttribute('href')).toBe('https://www.utcp.io/')
 })
 
 test('garage shows photos, not illustrations', () => {
