@@ -228,7 +228,7 @@ export const postCategories = [
 ]
 
 // Newest first. In `body`, '## ' starts a heading and { quote, cite, url } is a
-// block quote with a linked attribution.
+// block quote with a linked attribution. Links: [label](https://url).
 // `sources` is an optional list of [label, url] pairs.
 // `sample: true` shows a "Sample" label; delete that line once a post is yours.
 export const posts = [
@@ -272,7 +272,7 @@ export const posts = [
       '## Where this could go',
       'To be fair, QUERY was not made for AI, and there is no rule that says anyone needs an AI or SI server. The old naming habit has faded too. In the same interview, Mockapetris says the idea of separate machines, with FTP in front of the name, “kind of died out.” These days, people mostly just talk to web servers. An AI server might end up as one more thing the web server does.',
       'But I think the original idea is worth keeping. The Internet grew because any organization could put its own services online, under its own name, for anyone to reach. First it was files. Then it was web pages.',
-      'I think answers are next, and I would like them to have an address of their own.',
+      'On its October 2026 earnings call, Google said its search revenue was still growing, but more slowly. One reason it gave was that more people are searching with AI Mode, which earns Google less money per search today. As more and more people rely on AI systems to query the internet on their behalf, we will likely need a protocol and interface that makes it more efficient for AI agents to communicate with webpages, gather the information they need, and report back to the users faster. Is that the form of MCPs or [UTCPs](https://www.utcp.io/) for every website? A ton of API calls listed out per website? A brand new protocol? I have absolutely no idea, but I’m excited to find out.',
     ],
     sources: [
       ['DARPA: ARPANET', 'https://www.darpa.mil/news/features/arpanet'],
@@ -284,6 +284,7 @@ export const posts = [
       ['Tim Berners-Lee: Frequently asked questions', 'https://www.w3.org/People/Berners-Lee/FAQ.html'],
       ['Tim Berners-Lee: Why “www.”?', 'https://www.w3.org/Provider/Style/www.html'],
       ['RFC 10008: The HTTP QUERY Method (2026)', 'https://www.rfc-editor.org/rfc/rfc10008.html'],
+      ['Alphabet Q3 2026 earnings call transcript', 'https://www.fool.com/earnings/call-transcripts/2026/10/29/alphabet-googl-q3-2026-earnings-call-transcript/'],
       ['Executive Order 14434', 'https://www.presidency.ucsb.edu/documents/executive-order-14434-inaugurating-the-era-super-intelligence'],
     ],
   },

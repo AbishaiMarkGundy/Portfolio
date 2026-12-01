@@ -11,9 +11,15 @@ const Quote = ({ quote, cite, url }) => (
   </figure>
 )
 
+const withLinks = (text) =>
+  text.split(/(\[[^\]]+\]\(https:[^)]+\))/).map((part) => {
+    const link = part.match(/^\[([^\]]+)\]\((https:[^)]+)\)$/)
+    return link ? <a key={part} href={link[2]}>{link[1]}</a> : part
+  })
+
 const Block = ({ text }) => {
   if (text.startsWith('## ')) return <h2>{text.slice(3)}</h2>
-  return <p>{text}</p>
+  return <p>{withLinks(text)}</p>
 }
 
 const Article = ({ post }) => {

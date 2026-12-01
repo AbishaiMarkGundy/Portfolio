@@ -39,6 +39,7 @@ test('home and about link to the resume', () => {
 test('internet article links the DNS interview at the quoted moment', () => {
   renderAt('/blog/www-ftp-and-ai')
   expect(screen.getByRole('link', { name: /watch at 10:22/i }).getAttribute('href')).toBe('https://youtu.be/LT4iVeUoL18?t=622')
+  expect(screen.getByRole('link', { name: 'UTCPs' }).getAttribute('href')).toBe('https://www.utcp.io/')
 })
 
 test('garage shows photos, not illustrations', () => {
