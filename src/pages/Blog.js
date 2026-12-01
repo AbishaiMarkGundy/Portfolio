@@ -12,14 +12,13 @@ const Blog = () => {
   return (
     <div className='wrap page'>
       <header className='page__head'>
-        <span className='stamp'>Piston & Logic</span>
-        <h1>Engineered Insights: <em>Thoughts on Tech, Strategy, and Life.</em></h1>
+        <h1>Under the Hood <em>with AMG</em></h1>
+        <p className='lede'>Thoughts on tech, strategy, and life.</p>
       </header>
 
       {posts.length > 0 ? (
         <section className='stack'>
           <div className='section__head'>
-            <h2 className='upper'>Under the Hood with AMG</h2>
             <div className='filters'>
               {['All', ...postCategories.map(({ name }) => name)].map((name) => (
                 <button key={name} type='button' aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>
