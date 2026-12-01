@@ -11,7 +11,7 @@ const Garage = () => {
       <header className='page__head'>
         <span className='eyebrow amber'>The Garage</span>
         <h1>Four Wheels, <em>Two Wheels.</em></h1>
-        <p className='lede'>The machines that keep me busy away from the keyboard.</p>
+        <p className='lede'>My car and my motorcycle.</p>
       </header>
 
       {garage.map((vehicle) => (

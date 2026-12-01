@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { education, experience, site } from '../portfolio'
+import { education, experience, garage, site } from '../portfolio'
 import usePageTitle from '../usePageTitle'
 import Icon from '../components/Icon'
 import Media from '../components/Media'
@@ -26,8 +26,7 @@ const About = () => {
             </p>
             <p>
               Before GM I was CFO of a luxury remodeling firm and founded a portfolio optimization
-              startup, so I have always had one foot in engineering and one in business. I’m now
-              finishing my MBA at UT Austin’s McCombs School of Business.
+              firm. I’m now finishing my MBA at UT Austin’s McCombs School of Business.
             </p>
             <div className='facts'>
               <div><small>Vehicles</small><strong>20M+</strong></div>
@@ -91,16 +90,17 @@ const About = () => {
       <section className='section'>
         <div className='wrap behind'>
           <div className='behind__art'>
-            <Media art='inlineSix' />
-            <Media art='tach' />
+            {garage.map(({ id, name, art, photo }) => (
+              <Link key={id} to={`/garage#${id}`} className='reveal' aria-label={`See the ${name}`}>
+                <Media art={art} hoverPhoto={photo} />
+              </Link>
+            ))}
           </div>
           <div>
-            <span className='eyebrow amber'>Mechanical Sympathy</span>
-            <h2>The Story Behind the Scenes</h2>
+            <span className='eyebrow amber'>Off the Clock</span>
+            <h2>In the Garage</h2>
             <p>
-              When I’m not building software, I’m usually elbow-deep in the engine bay of my BMW E36
-              or out on my motorcycle. Torque curve or data pipeline, the principles hold:
-              precision, reliability, and an obsession with detail.
+              Away from software, it’s a BMW E36 and a Kawasaki Ninja 400.
             </p>
             <Link className='text-link' to='/garage'>Open the garage <Icon name='arrow' size={16} /></Link>
           </div>

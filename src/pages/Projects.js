@@ -20,7 +20,7 @@ const Projects = () => {
         <a className='card cta span-8' href={site.github}>
           <span className='stamp'>Open Source</span>
           <h2>More on GitHub</h2>
-          <p>Code, experiments, and works in progress.</p>
+          <p>See my public repositories.</p>
           <span className='text-link'>View profile <Icon name='external' size={16} /></span>
         </a>
       </div>
@@ -28,7 +28,7 @@ const Projects = () => {
       <section className='skills'>
         <div>
           <h2>Technical <em>Skillset.</em></h2>
-          <p>Languages, frameworks, and platforms from school, startups, and production at GM.</p>
+          <p>Languages, frameworks, platforms, and tools.</p>
         </div>
         <div className='grid-2'>
           {skills.map(({ group, items }) => (

@@ -15,8 +15,8 @@ const Home = () => {
     <>
       <section className='hero' aria-label='What I do'>
         {heroPanels.map((panel) => (
-          <Link key={panel.to} to={panel.to} className={`panel panel--${panel.accent}`}>
-            <Media photo={panel.photo} art={panel.art} className='panel__media' />
+          <Link key={panel.to} to={panel.to} className={`panel panel--${panel.accent} ${panel.hoverPhoto ? 'reveal' : ''}`}>
+            <Media hoverPhoto={panel.hoverPhoto} art={panel.art} className='panel__media' />
             <div className='panel__text'>
               <span className='eyebrow'>{panel.eyebrow}</span>
               <h2>{panel.title[0]}<br />{panel.title[1]}</h2>
@@ -34,8 +34,8 @@ const Home = () => {
               <h1>Building for Scale, <em>Designing for Performance.</em></h1>
               <p className='lede'>
                 I’m a software developer at General Motors, finishing my MBA at UT Austin.
-                This is where I keep the work, and everything else I care about: motorcycles,
-                a BMW E36, and figuring out how things run.
+                This site covers my work and what I’m into outside of it, including motorcycles
+                and a BMW E36.
               </p>
               <div className='actions'>
                 <a className='btn btn--primary' href={site.resume} target='_blank' rel='noreferrer'>Resume <Icon name='download' /></a>
@@ -70,13 +70,15 @@ const Home = () => {
             <ProjectCard project={projects[0]} wide />
             <ProjectCard project={projects[1]} />
             <ProjectCard project={projects[2]} />
-            <article className='card project span-8'>
-              <Media photo={e36.photo} art={e36.art} alt={e36.name} className='project__media' />
+            <article className='card project reveal span-8'>
+              <Link to='/garage#e36' aria-label='See the E36'>
+                <Media hoverPhoto={e36.photo} art={e36.art} className='project__media' />
+              </Link>
               <div className='card__body card__body--row'>
                 <div>
                   <span className='stamp'>Garage</span>
-                  <h3 className='amber'>The E36 Restoration</h3>
-                  <p>A silver BMW E36 and its M52 straight-six.</p>
+                  <h3 className='amber'>{e36.name}</h3>
+                  <p>{e36.text}</p>
                 </div>
                 <Link className='btn btn--outline' to='/garage#e36'>Open the garage</Link>
               </div>

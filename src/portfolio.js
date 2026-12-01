@@ -13,17 +13,19 @@ export const site = {
   handle: '@motolonghorn',
 }
 
-// Any `photo` below may be set to a path in /public (e.g. '/images/e36.jpg').
-// While it is null, the illustration named by `art` is shown instead.
+// `photo` replaces the illustration named by `art`; leave it null to keep the art.
+// `hoverPhoto` keeps the illustration and fades to the photo on hover or focus.
+
+const photos = { e36: '/images/e36.jpg', ninja: '/images/ninja-400.jpg' }
 
 export const heroPanels = [
   {
     eyebrow: site.handle,
     title: ['High-Octane', 'Precision'],
-    text: 'Two wheels, a Ninja 400, and a camera.',
+    text: 'Two wheels and a Ninja 400.',
     to: '/garage#ninja',
     art: 'tach',
-    photo: null,
+    hoverPhoto: photos.ninja,
     accent: 'green',
   },
   {
@@ -32,16 +34,16 @@ export const heroPanels = [
     text: 'Software at General Motors, business at McCombs.',
     to: '/about',
     art: 'stream',
-    photo: null,
+    hoverPhoto: null,
     accent: 'blue',
   },
   {
-    eyebrow: 'E36 Restoration',
+    eyebrow: 'BMW E36',
     title: ['Straight-Six', 'State of Mind'],
-    text: 'A BMW E36, an M52, and hands-on problem solving.',
+    text: 'Four wheels and an M52.',
     to: '/garage#e36',
     art: 'inlineSix',
-    photo: null,
+    hoverPhoto: photos.e36,
     accent: 'amber',
   },
 ]
@@ -70,7 +72,7 @@ export const projects = [
     category: 'Operating Systems',
     description:
       'A full operating system built from Stanford’s PintOS shell code: virtual memory, a filesystem, threads, multi-threaded processes, user and kernel modes, and custom commands.',
-    stack: ['C', 'x86 Assembly', 'Linux'],
+    stack: ['Assembly', 'x86', 'Linux'],
     art: 'terminal',
     photo: null,
     sourceCode: null, // repo is private; set a URL here once it is public
@@ -140,7 +142,7 @@ export const experience = [
       'Built 10+ portfolio analysis tools and launched a social network for retail investment influencers.',
       'Led a team of developers implementing OWASP-based security defenses for the MVP.',
     ],
-    tags: ['Founder', 'Fintech', 'Security'],
+    tags: ['Founder', 'Investing', 'Security'],
     icon: 'terminal',
   },
 ]
@@ -165,7 +167,7 @@ export const garage = [
     id: 'e36',
     eyebrow: 'Four Wheels',
     name: 'BMW E36',
-    text: 'The long-term project. Restoring a classic German machine takes the same patience as debugging a legacy codebase: understand how each component affects the whole system before you touch anything.',
+    text: 'A silver E36 with BMW’s M52 straight-six.',
     specs: [
       ['Chassis', 'E36'],
       ['Engine', 'M52 inline-six'],
@@ -173,33 +175,87 @@ export const garage = [
       ['Color', 'Silver'],
     ],
     art: 'inlineSix',
-    photo: null,
+    photo: photos.e36,
     accent: 'amber',
   },
   {
     id: 'ninja',
     eyebrow: 'Two Wheels',
     name: '2022 Kawasaki Ninja 400',
-    text: 'The fast way to clear my head. Black and graphite with green accents, green rim tape, and Kawasaki stickers. Follow along as @motolonghorn.',
+    text: 'Black, with green rim tape. Follow along at @motolonghorn.',
     specs: [
       ['Model year', '2022'],
       ['Engine', '399cc parallel twin'],
-      ['Color', 'Black / graphite'],
-      ['Accents', 'Kawasaki green'],
+      ['Color', 'Black'],
+      ['Rim tape', 'Green'],
     ],
     art: 'tach',
-    photo: null,
+    photo: photos.ninja,
     accent: 'green',
   },
 ]
 
 export const postCategories = [
-  { name: 'Tech', text: 'Systems, data, and what connected vehicles teach you about scale.' },
-  { name: 'MBA', text: 'What business school changes about how an engineer sees a problem.' },
-  { name: 'Automotive', text: 'The E36, the Ninja, and lessons from the garage.' },
+  { name: 'Tech', text: 'Software, systems, and data.' },
+  { name: 'MBA', text: 'Where business and engineering meet.' },
+  { name: 'Automotive', text: 'The E36, the Ninja, and how machines work.' },
 ]
 
-// Newest first. Example:
-// { slug: 'first-post', title: '...', date: '2026-12-01', category: 'Tech',
-//   summary: '...', body: ['Paragraph one.', 'Paragraph two.'] }
-export const posts = []
+// Newest first. In `body`, a line starting with '## ' becomes a heading.
+// `sample: true` shows a "Sample" label; delete that line once a post is yours.
+export const posts = [
+  {
+    slug: 'designing-for-late-data',
+    title: 'Late Data Is Normal Data',
+    date: '2026-11-30',
+    category: 'Tech',
+    sample: true,
+    summary: 'Events from moving things arrive late, twice, or out of order. Designing for that up front beats patching it later.',
+    body: [
+      'Anything that moves loses signal. It drives into a parking garage, crosses a dead zone, or goes to sleep. When it reconnects, it sends everything it missed. A pipeline that assumes events arrive once and in order will be wrong on an ordinary day.',
+      '## Two clocks',
+      'Every event has a time it happened and a time you received it. Mixing them up is one of the easiest mistakes to make in streaming. If a digital twin stores the latest location by arrival time, an old message that shows up late can move a vehicle backward. Comparing event times before overwriting state fixes that.',
+      '## Ordering is local',
+      'Kafka preserves order within a partition, not across a topic. Keying by the thing you are modeling, such as a vehicle identifier, keeps its messages on one partition while the partition count stays the same. That gives you order as sent, which still may not be order as it happened.',
+      '## Make repeats harmless',
+      'Retries mean duplicates. The simplest defense is an idempotent write: processing the same event twice leaves the same state as processing it once. Setting a value by key is naturally repeatable. Adding to a counter is not, so it needs a record of what has already been counted.',
+      'None of this is exotic. It is a matter of deciding, before the first message arrives, what the system should do when the world does not cooperate.',
+    ],
+  },
+  {
+    slug: 'technical-debt-is-a-financing-decision',
+    title: 'Technical Debt Is a Financing Decision',
+    date: '2026-11-30',
+    category: 'MBA',
+    sample: true,
+    summary: 'Engineers call it messy code. Finance has better questions: what did we borrow, at what rate, and what did it buy?',
+    body: [
+      'Technical debt is often described as a failure of discipline. The metaphor is more useful when taken literally. Borrowing is neither good nor bad. It depends on the terms and on what you do with the money.',
+      '## Know the principal and the interest',
+      'The principal is the cost of doing the work properly later. The interest is what the shortcut costs every week until then: slower changes, more incidents, longer onboarding. A shortcut in code nobody touches charges almost no interest. The same shortcut in a file everyone edits can be very expensive.',
+      '## Ask what it bought',
+      'Shipping early to learn whether customers want something can be a sound use of debt. If the answer is no, you throw the code away and never repay the principal. Taking on the same debt for a feature you already know is permanent is harder to justify.',
+      '## Compare it with the alternatives',
+      'Paying debt down competes with every other use of the team’s time. Asking for a cleanup because the code is ugly rarely wins. Estimating the hours lost each month, and the cost to stop losing them, turns it into an investment that can be compared with a new feature.',
+      'The numbers will be rough. Writing them down still changes the conversation from taste to trade-offs.',
+    ],
+  },
+  {
+    slug: 'why-a-straight-six-is-smooth',
+    title: 'Why a Straight-Six Is So Smooth',
+    date: '2026-11-30',
+    category: 'Automotive',
+    sample: true,
+    summary: 'The engine under the hood of an E36 owes its feel to geometry. Here is what the animation on the home page is showing.',
+    body: [
+      'Look at the straight-six animation on the home page and you will notice the pistons move in pairs: 1 with 6, 2 with 5, and 3 with 4. That symmetry is the reason the layout has its reputation.',
+      '## Forces that cancel',
+      'A moving piston has to be stopped and turned around twice every revolution, which shakes the engine. In a straight-six, the three pairs of crank throws are spaced 120 degrees apart. Add up the forces, both at crank speed (primary) and at twice crank speed (secondary), and they sum to zero.',
+      'The rocking motions cancel too, because the front half of the crankshaft mirrors the back half. A typical inline-four is left with a secondary vibration, which is why many larger ones carry balance shafts.',
+      '## Evenly spaced pulses',
+      'A four-stroke cylinder fires once every two revolutions, or 720 degrees. Six cylinders divide that into one firing every 120 degrees. The M52 fires 1-5-3-6-2-4, so consecutive pulses never come from neighboring cylinders.',
+      '## The trade-off',
+      'All of this takes length. Six cylinders in a row need a long block and a long crankshaft, which is hard to package sideways in a front-wheel-drive car. In a rear-wheel-drive car with a long hood, it fits.',
+    ],
+  },
+]
