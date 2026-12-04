@@ -269,7 +269,7 @@ export const posts = [
       '**A sprint board** built from the live state of each pull request, so it always matches GitHub.',
       '**A ranked merge queue** that lists what should merge next, in order. Anyone can move a pull request up, but they have to write down why, and the whole team sees the order and the reasons.',
       '**Team insights**, like how long it takes to get a first review and how long it takes to merge, so you can see where work is getting stuck.',
-      '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies. Each person adds their Slack ID once, and every team’s posts tag them directly.',
+      '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies. Each person adds their Slack ID once, and one message tags everyone who needs to look.',
       '**Teams that own their repos.** Each repository belongs to one team, so its pull requests show up in that team’s views and its Slack messages reach that team’s channel, even when the author works on several teams.',
       '**Shared team settings** with approvals and a change history. Two people editing the same team at once can never silently overwrite each other.',
       'None of this replaces a careful review. It makes sure the right person sees the right change at the right time, so nothing sits forgotten.',
