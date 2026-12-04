@@ -341,3 +341,4 @@ main { min-height: 70vh; padding-top: var(--nav); }
   .behind__art .media { height: 190px; }
   .social { padding: 20px; gap: 14px; }
 }
+.project__links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
