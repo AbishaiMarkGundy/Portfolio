@@ -42,6 +42,12 @@ test('internet article links the DNS interview at the quoted moment', () => {
   expect(screen.getByRole('link', { name: 'UTCPs' }).getAttribute('href')).toBe('https://www.utcp.io/')
 })
 
+test('projects page links the jetwall source', () => {
+  renderAt('/projects')
+  screen.getByRole('heading', { name: 'jetwall' })
+  expect(screen.getAllByRole('link', { name: /view source/i }).map((a) => a.getAttribute('href'))).toContain('https://github.com/AbishaiMarkGundy/jetwall')
+})
+
 test('garage shows photos, not illustrations', () => {
   const { container } = renderAt('/garage')
   expect(screen.getByRole('img', { name: 'BMW E36' })).toBeTruthy()
