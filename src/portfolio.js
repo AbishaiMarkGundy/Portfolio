@@ -253,7 +253,7 @@ export const posts = [
     body: [
       'AI coding tools have changed how fast developers can work. A task that used to take days, like adding a new endpoint, writing the tests for it, or cleaning up an old module, can now be done in a fraction of the time. That is a real gain.',
       'But writing the code was never the whole job.',
-      'AI is like someone who says they can write 1,000 words per minute. Sure, but the person who needs to validate that claim still has to go through and check whether there really are 1,000 words written or not.',
+      'AI is like someone who says they can write 1,000 words per minute. Sure, but the person who needs to validate that claim still has to go through and check whether there really are 1,000 words written or not, and whether it’s the same word 1,000 times or if it means anything.',
       'Every change still has to be read, understood, checked, and approved before it ships. Someone has to make sure it does what it should and does not break anything else. AI made writing the code much faster. It did not make reviewing it any faster.',
       'In some ways, review got harder. When you write code by hand, you know every line because you typed it. When AI writes it, the author becomes a reviewer too. They have to validate code they did not write themselves, and then a teammate has to review it again.',
       'And there is more of it. When each developer can finish more tasks in a week, there are more pull requests waiting for review. The time it takes to write a change keeps shrinking. The time it takes to review one carefully does not.',
