@@ -280,7 +280,7 @@ export const posts = [
       },
       '## Who it is for',
       'I am hoping jetwall helps my own team at GM. I am also building it for the startups I am working on with other developers. Any team that uses AI to write code faster will run into the same problem sooner or later.',
-      'It is free and open source. You can [try the live demo](https://jetwall-demo.netlify.app), which runs on sample data, or find the code on [GitHub](https://github.com/AbishaiMarkGundy/jetwall).',
+      'It is free and open source. You can [try the live demo](https://jetwall-demo.netlify.app), which runs on sample data plus a read-only snapshot of real pull requests from well-known open-source projects, or find the code on [GitHub](https://github.com/AbishaiMarkGundy/jetwall).',
       'AI made writing code faster. Now reviewers have to keep up.',
     ],
   },
