@@ -11,10 +11,19 @@ const ProjectCard = ({ project, wide }) => (
       <ul className='chips'>
         {project.stack.map((item) => <li key={item}>{item}</li>)}
       </ul>
-      {project.sourceCode && (
-        <a className='text-link' href={project.sourceCode}>
-          View source <Icon name='arrow' size={16} />
-        </a>
+      {(project.demo || project.sourceCode) && (
+        <div className='project__links'>
+          {project.demo && (
+            <a className='text-link' href={project.demo}>
+              Live demo <Icon name='arrow' size={16} />
+            </a>
+          )}
+          {project.sourceCode && (
+            <a className='text-link' href={project.sourceCode}>
+              View source <Icon name='arrow' size={16} />
+            </a>
+          )}
+        </div>
       )}
     </div>
   </article>
