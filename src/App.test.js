@@ -17,6 +17,7 @@ test.each([
   ['/about', /intersection of/i],
   ['/garage', /four wheels/i],
   ['/blog', /under the hood with amg/i],
+  ['/blog/ai-made-us-faster-who-reviews-it', /who reviews it all/i],
   ['/blog/www-ftp-and-ai', /what comes after www/i],
   ['/blog/designing-for-late-data', /missed a shift/i],
   ['/blog/technical-debt-is-a-planning-decision', /planning decision/i],
@@ -46,6 +47,11 @@ test('projects page links the jetwall source', () => {
   renderAt('/projects')
   screen.getByRole('heading', { name: 'jetwall' })
   expect(screen.getAllByRole('link', { name: /view source/i }).map((a) => a.getAttribute('href'))).toContain('https://github.com/AbishaiMarkGundy/jetwall')
+})
+
+test('jetwall post shows the light streaks picture', () => {
+  renderAt('/blog/ai-made-us-faster-who-reviews-it')
+  expect(screen.getByRole('img', { name: /streaks of light/i }).getAttribute('src')).toBe('/images/pr-light-streaks.svg')
 })
 
 test('garage shows photos, not illustrations', () => {
