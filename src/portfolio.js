@@ -71,7 +71,7 @@ export const projects = [
     name: 'jetwall',
     category: 'Developer Tools',
     description:
-      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a ranked merge queue, team insights, Slack nudges and daily digests, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
+      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a ranked merge queue, team insights, Slack nudges and daily digests that tag the right people, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
     stack: ['TypeScript', 'Next.js', 'GraphQL', 'Electron'],
     art: 'terminal',
     photo: '/images/jetwall.jpg',
@@ -269,7 +269,7 @@ export const posts = [
       '**A sprint board** built from the live state of each pull request, so it always matches GitHub.',
       '**A ranked merge queue** that lists what should merge next, in order. Anyone can move a pull request up, but they have to write down why, and the whole team sees the order and the reasons.',
       '**Team insights**, like how long it takes to get a first review and how long it takes to merge, so you can see where work is getting stuck.',
-      '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies.',
+      '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies. Each person adds their Slack ID once, and every team’s posts tag them directly.',
       '**Shared team settings** with approvals and a change history. Two people editing the same team at once can never silently overwrite each other.',
       'None of this replaces a careful review. It makes sure the right person sees the right change at the right time, so nothing sits forgotten.',
       '## Why the name',
