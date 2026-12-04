@@ -49,6 +49,11 @@ test('projects page links the jetwall source', () => {
   expect(screen.getAllByRole('link', { name: /view source/i }).map((a) => a.getAttribute('href'))).toContain('https://github.com/AbishaiMarkGundy/jetwall')
 })
 
+test('jetwall post shows the light streaks picture', () => {
+  renderAt('/blog/ai-made-us-faster-who-reviews-it')
+  expect(screen.getByRole('img', { name: /streaks of light/i }).getAttribute('src')).toBe('/images/pr-light-streaks.svg')
+})
+
 test('garage shows photos, not illustrations', () => {
   const { container } = renderAt('/garage')
   expect(screen.getByRole('img', { name: 'BMW E36' })).toBeTruthy()

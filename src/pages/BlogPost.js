@@ -11,6 +11,13 @@ const Quote = ({ quote, cite, url }) => (
   </figure>
 )
 
+const Picture = ({ image, alt, caption }) => (
+  <figure className='picture'>
+    <img src={image} alt={alt} />
+    <figcaption>{caption}</figcaption>
+  </figure>
+)
+
 const formatText = (text) =>
   text.split(/(\[[^\]]+\]\((?:https:|\/)[^)]+\)|\*\*[^*]+\*\*)/).map((part) => {
     if (part.startsWith('**')) return <strong key={part}>{part.slice(2, -2)}</strong>
@@ -33,7 +40,9 @@ const Article = ({ post }) => {
       <span className='eyebrow amber'>{post.category} / {formatDate(post.date)}{post.sample && ' / Sample'}</span>
       <h1>{post.title}</h1>
       {post.body.map((block) => (
-        block.quote ? <Quote key={block.quote} {...block} /> : <Block key={block} text={block} />
+        block.quote ? <Quote key={block.quote} {...block} />
+          : block.image ? <Picture key={block.image} {...block} />
+          : <Block key={block} text={block} />
       ))}
       {post.sources && (
         <>

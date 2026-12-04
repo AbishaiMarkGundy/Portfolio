@@ -270,6 +270,13 @@ export const posts = [
       '**Team insights**, like how long it takes to get a first review and how long it takes to merge, so you can see where work is getting stuck.',
       '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies.',
       'None of this replaces a careful review. It makes sure the right person sees the right change at the right time, so nothing sits forgotten.',
+      '## Why the name',
+      'I named it jetwall because of Tron. When I tried to picture what the lifetime of a pull request looks like, I saw streaks of light. Each one starts at its own moment, and there might be ten of them moving at once. They drift around in little, strange directions, but they keep moving forward.',
+      {
+        image: '/images/pr-light-streaks.svg',
+        alt: 'Ten streaks of light, each starting at a different time on the left. They jog up and down but keep moving right, and most of them end at a vertical line labeled main.',
+        caption: 'How I picture PR lifetimes: each pull request is a streak of light, moving forward until it merges into main.',
+      },
       '## Who it is for',
       'I am hoping jetwall helps my own team at GM. I am also building it for the startups I am working on with other developers. Any team that uses AI to write code faster will run into the same problem sooner or later.',
       'It is free and open source, and you can find it on [GitHub](https://github.com/AbishaiMarkGundy/jetwall).',

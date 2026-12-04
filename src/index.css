@@ -265,6 +265,9 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .article blockquote { font-size: 1.15rem; font-style: italic; }
 .article figcaption { margin-top: 12px; font: 400 0.85rem/1.5 var(--mono); }
 .article figcaption a { color: var(--amber); }
+.article .picture { padding: 0; border: 0; }
+.article .picture img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.article .picture figcaption { color: var(--muted); }
 .article figcaption a:hover { text-decoration: underline; }
 .sources { display: grid; gap: 10px; margin-top: 20px; padding-left: 18px; list-style: square; }
 .sources li::marker { color: var(--amber); }
