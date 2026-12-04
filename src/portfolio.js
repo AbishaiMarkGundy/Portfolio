@@ -68,6 +68,16 @@ export const pillars = [
 
 export const projects = [
   {
+    name: 'jetwall',
+    category: 'Developer Tools',
+    description:
+      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a live merge-queue view, team insights, and Slack nudges and daily digests. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
+    stack: ['TypeScript', 'Next.js', 'GraphQL', 'Electron'],
+    art: 'terminal',
+    photo: '/images/jetwall.jpg',
+    sourceCode: 'https://github.com/AbishaiMarkGundy/jetwall',
+  },
+  {
     name: 'PintOS',
     category: 'Operating Systems',
     description:
