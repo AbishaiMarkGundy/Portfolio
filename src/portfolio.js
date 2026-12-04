@@ -271,7 +271,7 @@ export const posts = [
       '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies.',
       'None of this replaces a careful review. It makes sure the right person sees the right change at the right time, so nothing sits forgotten.',
       '## Why the name',
-      'I named it jetwall because of Tron. When I tried to picture what the lifetime of a pull request looks like, I envisioned streaks of light. Each one starts at its own moment, and there might be ten of them moving at once. They drift around in little, strange directions, but they keep moving forward.',
+      'I named it jetwall because of Tron. In the Tron universe, a jetwall is the ribbon of light left behind by a light cycle. When I tried to picture what the lifetime of a pull request looks like, I envisioned streaks of light. Each one starts at its own moment, and there might be ten of them moving at once. They drift around in little, strange directions, but they keep moving forward.',
       {
         image: '/images/pr-light-streaks.svg',
         alt: 'Ten streaks of light, each starting at a different time on the left. They jog up and down but keep moving right, and most of them end at a vertical line labeled main.',
