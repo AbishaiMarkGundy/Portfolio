@@ -71,7 +71,7 @@ export const projects = [
     name: 'jetwall',
     category: 'Developer Tools',
     description:
-      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a live merge-queue view, team insights, and Slack nudges and daily digests. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
+      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a live merge-queue view, team insights, Slack nudges and daily digests, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
     stack: ['TypeScript', 'Next.js', 'GraphQL', 'Electron'],
     art: 'terminal',
     photo: '/images/jetwall.jpg',
@@ -270,6 +270,7 @@ export const posts = [
       '**A merge queue view** that shows what is waiting to merge and what is blocking it.',
       '**Team insights**, like how long it takes to get a first review and how long it takes to merge, so you can see where work is getting stuck.',
       '**Slack nudges** that remind reviewers about stale pull requests, tell authors about comments they have not addressed, and let reviewers know when an author replies.',
+      '**Shared team settings** with approvals and a change history. Two people editing the same team at once can never silently overwrite each other.',
       'None of this replaces a careful review. It makes sure the right person sees the right change at the right time, so nothing sits forgotten.',
       '## Why the name',
       'I named it jetwall because of Tron. In the Tron universe, a jetwall is the ribbon of light left behind by a light cycle. When I tried to picture what the lifetime of a pull request looks like, I envisioned streaks of light. Each one starts at its own moment, and there might be ten of them moving at once. They drift around in little, strange directions, but they keep moving forward.',
