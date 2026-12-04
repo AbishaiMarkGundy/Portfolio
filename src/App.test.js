@@ -17,6 +17,7 @@ test.each([
   ['/about', /intersection of/i],
   ['/garage', /four wheels/i],
   ['/blog', /under the hood with amg/i],
+  ['/blog/ai-made-us-faster-who-reviews-it', /who reviews it all/i],
   ['/blog/www-ftp-and-ai', /what comes after www/i],
   ['/blog/designing-for-late-data', /missed a shift/i],
   ['/blog/technical-debt-is-a-planning-decision', /planning decision/i],
