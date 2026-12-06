@@ -158,7 +158,7 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .media { overflow: hidden; background: var(--inset); }
 .panel__media { background: none; }
 .project__media, .behind__art .media { position: relative; }
-.media img { width: 100%; height: 100%; object-fit: cover; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .art { display: block; width: 100%; height: 100%; overflow: visible; }
 .art text { font-family: var(--mono); }
 .art, .media__hover { transition: opacity 0.45s ease; }
@@ -224,7 +224,7 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .vehicle__media { min-height: 440px; padding: 28px; }
 .vehicle__media:has(img) { position: relative; padding: 0; }
 .vehicle__media img { position: absolute; inset: 0; }
-.project__media:has(> img:only-child) { padding: 0; }
+.project__media:has(> img:only-child), .project__media:has(> video:only-child) { padding: 0; }
 .vehicle .card__body { align-self: center; padding: 44px; }
 .vehicle p { margin-top: 18px; }
 .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }

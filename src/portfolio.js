@@ -90,6 +90,18 @@ export const projects = [
     demo: 'https://cymbal-com.netlify.app',
   },
   {
+    name: 'PipeCraft',
+    category: 'Construction Tech',
+    description:
+      'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. Pro plans add a Claude assistant that designs and prices the job from one sentence, billed with Stripe subscriptions and metered usage.',
+    stack: ['TypeScript', 'React', 'Three.js', 'Claude API', 'Stripe'],
+    art: 'pipe',
+    photo: '/images/pipecraft.jpg',
+    video: '/videos/pipecraft-demo.mp4',
+    sourceCode: null, // repo is private
+    demo: 'https://pipecraft-demo.netlify.app',
+  },
+  {
     name: 'PintOS',
     category: 'Operating Systems',
     description:
