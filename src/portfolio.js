@@ -79,6 +79,17 @@ export const projects = [
     demo: 'https://jetwall-demo.netlify.app',
   },
   {
+    name: 'Cymbal.com',
+    category: 'Marketplace',
+    description:
+      'Helps people interested in music equipment find the best deals. It tracks live used and B-stock listings for cymbals, drums, guitars, pedals and amps, scores each one against what that exact model has recently sold for, and includes an AI agent connection (MCP server) for shopping from chat.',
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'MCP'],
+    art: 'cymbal',
+    photo: null,
+    sourceCode: null, // repo is private
+    demo: 'https://cymbal-com.netlify.app',
+  },
+  {
     name: 'PintOS',
     category: 'Operating Systems',
     description:

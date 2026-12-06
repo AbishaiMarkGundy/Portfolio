@@ -178,7 +178,21 @@ const Lidar = () => (
   </Svg>
 )
 
-const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar }
+const Cymbal = () => (
+  <Svg w={320} h={230}>
+    <path d='M160 92V205M120 205H200' stroke={MUTED} strokeWidth='3' />
+    <ellipse cx='160' cy='92' rx='118' ry='26' fill='#202020' stroke={AMBER} strokeWidth='2' />
+    {[90, 62, 34].map((rx) => <ellipse key={rx} cx='160' cy='92' rx={rx} ry={rx / 4.6} fill='none' stroke={AMBER} opacity='.3' />)}
+    <ellipse cx='160' cy='88' rx='16' ry='5' fill={AMBER} opacity='.8' />
+    <g transform='translate(222 128) rotate(-8)'>
+      <path d='M0 0H58L70 13L58 26H0Z' fill='#0e0e0e' stroke={BLUE} strokeWidth='2' />
+      <circle cx='60' cy='13' r='3' fill={BLUE} />
+      <text x='27' y='18' fill={BLUE} fontSize='13' textAnchor='middle'>$</text>
+    </g>
+  </Svg>
+)
+
+const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal }
 
 const Art = ({ name }) => {
   const Drawing = art[name]
