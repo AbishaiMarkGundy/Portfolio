@@ -57,6 +57,15 @@ test('projects page links the live Cymbal.com site', () => {
   expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal-com.netlify.app')
 })
 
+test('projects page shows PipeCraft with its demo video and live link', () => {
+  const { container } = renderAt('/projects')
+  screen.getByRole('heading', { name: 'PipeCraft' })
+  const video = container.querySelector('video[src="/videos/pipecraft-demo.mp4"]')
+  expect(video).not.toBeNull()
+  expect(video.getAttribute('poster')).toBe('/images/pipecraft.jpg')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://pipecraft-demo.netlify.app')
+})
+
 test('jetwall post shows the light streaks picture', () => {
   renderAt('/blog/ai-made-us-faster-who-reviews-it')
   expect(screen.getByRole('img', { name: /streaks of light/i }).getAttribute('src')).toBe('/images/pr-light-streaks.svg')

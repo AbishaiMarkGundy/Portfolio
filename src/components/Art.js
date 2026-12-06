@@ -192,7 +192,18 @@ const Cymbal = () => (
   </Svg>
 )
 
-const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal }
+const Pipe = () => (
+  <Svg w={320} h={230}>
+    <path d='M40 160H150A40 40 0 0 0 190 120V40' fill='none' stroke={BLUE} strokeWidth='16' strokeLinecap='round' opacity='.85' />
+    <path d='M150 160H230' stroke={AMBER} strokeWidth='16' strokeLinecap='round' />
+    <rect x='138' y='146' width='24' height='28' rx='4' fill='#202020' stroke={BLUE} strokeWidth='2' />
+    <rect x='176' y='96' width='28' height='24' rx='4' fill='#202020' stroke={BLUE} strokeWidth='2' />
+    <circle cx='262' cy='160' r='16' fill='#202020' stroke={GREEN} strokeWidth='2' />
+    <text x='262' y='165' fill={GREEN} fontSize='13' textAnchor='middle'>$</text>
+  </Svg>
+)
+
+const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe }
 
 const Art = ({ name }) => {
   const Drawing = art[name]
