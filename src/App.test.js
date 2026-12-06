@@ -47,7 +47,14 @@ test('projects page links the jetwall source', () => {
   renderAt('/projects')
   screen.getByRole('heading', { name: 'jetwall' })
   expect(screen.getAllByRole('link', { name: /view source/i }).map((a) => a.getAttribute('href'))).toContain('https://github.com/AbishaiMarkGundy/jetwall')
-  expect(screen.getByRole('link', { name: /live demo/i }).getAttribute('href')).toBe('https://jetwall-demo.netlify.app')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://jetwall-demo.netlify.app')
+})
+
+test('projects page links the live Cymbal.com site', () => {
+  renderAt('/projects')
+  screen.getByRole('heading', { name: 'Cymbal.com' })
+  screen.getByText(/find the best deals/i)
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal-com.netlify.app')
 })
 
 test('jetwall post shows the light streaks picture', () => {
