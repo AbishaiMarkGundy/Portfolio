@@ -93,7 +93,7 @@ export const projects = [
     name: 'PipeCraft',
     category: 'Construction Tech',
     description:
-      'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. Pro plans add a Claude assistant that designs and prices the job from one sentence, billed with Stripe subscriptions and metered usage.',
+      'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. A Claude assistant designs and prices the job from one sentence: 3 free prompts a month with an account, more on Pro and Ultimate plans billed with Stripe subscriptions and metered usage.',
     stack: ['TypeScript', 'React', 'Three.js', 'Claude API', 'Stripe'],
     art: 'pipe',
     photo: '/images/pipecraft.jpg',
