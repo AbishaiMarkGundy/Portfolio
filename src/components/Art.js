@@ -203,7 +203,25 @@ const Pipe = () => (
   </Svg>
 )
 
-const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe }
+const receiptLines = [['Pumpkin (large)', '4.00'], ['Cheese, for mice', '1.20'], ['Glass slipper x2', '80.00'], ['Late fee', '12.00']]
+
+const Receipt = () => (
+  <Svg w={320} h={230}>
+    <path d='M90 14H230V206L216 198L202 206L188 198L174 206L160 198L146 206L132 198L118 206L104 198L90 206Z' fill='#0e0e0e' stroke={MUTED} strokeWidth='2' />
+    <text x='160' y='38' fill={AMBER} fontSize='11' textAnchor='middle'>★ RECEIPT ★</text>
+    <path d='M102 48H218' stroke={MUTED} strokeDasharray='4 3' />
+    {receiptLines.map(([item, price], i) => (
+      <g key={item} opacity={i < 2 ? 1 : 0.35}>
+        <text x='102' y={70 + i * 22} fill={BLUE} fontSize='10'>{item}</text>
+        <text x='218' y={70 + i * 22} fill={BLUE} fontSize='10' textAnchor='end'>{price}</text>
+      </g>
+    ))}
+    <path d='M102 160H218' stroke={MUTED} strokeDasharray='4 3' />
+    <text x='160' y='182' fill={AMBER} fontSize='14' textAnchor='middle'>WHO AM I?</text>
+  </Svg>
+)
+
+const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe, receipt: Receipt }
 
 const Art = ({ name }) => {
   const Drawing = art[name]

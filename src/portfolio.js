@@ -13,6 +13,7 @@ export const site = {
   handle: '@motolonghorn',
 }
 
+// Projects: `size` is 'big' (two-thirds width) or 'small' (one-third) on the Projects page.
 // `photo` replaces the illustration named by `art`; leave it null to keep the art.
 // `hoverPhoto` keeps the illustration and fades to the photo on hover or focus.
 
@@ -68,18 +69,8 @@ export const pillars = [
 
 export const projects = [
   {
-    name: 'jetwall',
-    category: 'Developer Tools',
-    description:
-      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a ranked merge queue, team insights, Slack nudges and daily digests that tag the right people, teams that own their repos, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
-    stack: ['TypeScript', 'Next.js', 'GraphQL', 'Electron'],
-    art: 'terminal',
-    photo: '/images/jetwall.jpg',
-    sourceCode: 'https://github.com/AbishaiMarkGundy/jetwall',
-    demo: 'https://jetwall-demo.netlify.app',
-  },
-  {
     name: 'Cymbal.com',
+    size: 'big',
     category: 'Marketplace',
     description:
       'Helps people interested in music equipment find the best deals. It tracks live used and B-stock listings for cymbals, drums, guitars, pedals and amps, scores each one against what that exact model has recently sold for, and includes an AI agent connection (MCP server) for shopping from chat.',
@@ -90,7 +81,20 @@ export const projects = [
     demo: 'https://cymbal-com.netlify.app',
   },
   {
+    name: 'jetwall',
+    size: 'big',
+    category: 'Developer Tools',
+    description:
+      'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a ranked merge queue, team insights, Slack nudges and daily digests that tag the right people, teams that own their repos, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
+    stack: ['TypeScript', 'Next.js', 'GraphQL', 'Electron'],
+    art: 'terminal',
+    photo: '/images/jetwall.jpg',
+    sourceCode: 'https://github.com/AbishaiMarkGundy/jetwall',
+    demo: 'https://jetwall-demo.netlify.app',
+  },
+  {
     name: 'PipeCraft',
+    size: 'big',
     category: 'Construction Tech',
     description:
       'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. A Claude assistant designs and prices the job from one sentence: 3 free prompts a month with an account, more on Pro and Ultimate plans billed with Stripe subscriptions and metered usage.',
@@ -102,7 +106,19 @@ export const projects = [
     demo: 'https://pipecraft-demo.netlify.app',
   },
   {
+    name: 'receipt-dle',
+    size: 'big',
+    category: 'Daily Game',
+    description:
+      'A daily guessing game. Each day a receipt belongs to someone famous, from fairy tales, myth or history, and it prints one more line for every wrong guess until you name who it belongs to. Results copy as a shareable emoji grid. It is a static site with no accounts or backend.',
+    stack: ['TypeScript', 'React', 'Vite'],
+    art: 'receipt',
+    photo: null,
+    sourceCode: null, // repo is private
+  },
+  {
     name: 'PintOS',
+    size: 'small',
     category: 'Operating Systems',
     description:
       'A full operating system built from Stanford’s PintOS shell code: virtual memory, a filesystem, threads, multi-threaded processes, user and kernel modes, and custom commands.',
@@ -112,22 +128,24 @@ export const projects = [
     sourceCode: null, // repo is private; set a URL here once it is public
   },
   {
-    name: 'Web Spider & PageRank',
-    category: 'Search',
-    description:
-      'Crawls a domain, builds a corpus of text documents, and serves a custom PageRank-based search engine over it.',
-    stack: ['Java'],
-    art: 'graph',
-    photo: null,
-    sourceCode: null,
-  },
-  {
     name: 'F1Tenth Autonomous Car',
+    size: 'small',
     category: 'Robotics',
     description:
       'A small-scale racecar that navigates any building it is placed in, with obstacle detection and avoidance, steering, and speed control.',
     stack: ['Java', 'Python', 'C++'],
     art: 'lidar',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Web Spider & PageRank',
+    size: 'small',
+    category: 'Search',
+    description:
+      'Crawls a domain, builds a corpus of text documents, and serves a custom PageRank-based search engine over it.',
+    stack: ['Java'],
+    art: 'graph',
     photo: null,
     sourceCode: null,
   },
