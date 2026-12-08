@@ -1,24 +1,10 @@
-import { Fragment } from 'react'
 import { projects, site, skills } from '../portfolio'
 import usePageTitle from '../usePageTitle'
 import Icon from '../components/Icon'
-import ProjectCard from '../components/ProjectCard'
+import ProjectRows from '../components/ProjectRows'
 
 const Projects = () => {
   usePageTitle('Projects')
-
-  // Each row is one big card (two-thirds) beside one small card (one-third).
-  const big = projects.filter((p) => p.size === 'big')
-  const small = [
-    ...projects.filter((p) => p.size !== 'big').map((p) => <ProjectCard key={p.name} project={p} />),
-    <a key='github' className='card cta span-4' href={site.github}>
-      <span className='stamp'>Open Source</span>
-      <h2>More on GitHub</h2>
-      <p>See my public repositories.</p>
-      <span className='text-link'>View profile <Icon name='external' size={16} /></span>
-    </a>,
-  ]
-  const rows = Array.from({ length: Math.max(big.length, small.length) }, (_, i) => [big[i], small[i]])
 
   return (
     <div className='wrap page'>
@@ -28,12 +14,17 @@ const Projects = () => {
       </header>
 
       <div className='bento'>
-        {rows.map(([big, small], i) => (
-          <Fragment key={i}>
-            {big && <ProjectCard project={big} wide />}
-            {small}
-          </Fragment>
-        ))}
+        <ProjectRows
+          projects={projects}
+          extras={[
+            <a key='github' className='card cta span-4' href={site.github}>
+              <span className='stamp'>Open Source</span>
+              <h2>More on GitHub</h2>
+              <p>See my public repositories.</p>
+              <span className='text-link'>View profile <Icon name='external' size={16} /></span>
+            </a>,
+          ]}
+        />
       </div>
 
       <section className='skills'>

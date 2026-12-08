@@ -77,3 +77,10 @@ test('garage shows photos, not illustrations', () => {
   expect(screen.getByRole('img', { name: /ninja 400/i })).toBeTruthy()
   expect(container.querySelector('.vehicle .art')).toBeNull()
 })
+
+test('home shows every project: big ones two-thirds wide, small ones one-third', () => {
+  renderAt('/')
+  const card = (name) => screen.getByRole('heading', { name }).closest('article')
+  for (const name of ['Cymbal.com', 'jetwall', 'PipeCraft', 'receipt-dle']) expect(card(name).classList.contains('span-8')).toBe(true)
+  for (const name of ['PintOS', 'F1Tenth Autonomous Car', 'Web Spider & PageRank']) expect(card(name).classList.contains('span-4')).toBe(true)
+})
