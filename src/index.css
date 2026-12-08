@@ -142,6 +142,7 @@ main { min-height: 70vh; padding-top: var(--nav); }
 .card__body { padding: 32px; }
 .card__body h3 { margin-bottom: 12px; font-size: 1.6rem; }
 .card__body .text-link { margin-top: 22px; }
+.card__body > .btn { margin-top: 20px; }
 .card__body--row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); align-items: center; gap: 64px; margin-bottom: 72px; }

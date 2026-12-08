@@ -3,7 +3,7 @@ import { garage, heroPanels, pillars, posts, projects, site } from '../portfolio
 import usePageTitle from '../usePageTitle'
 import Media from '../components/Media'
 import Icon from '../components/Icon'
-import ProjectCard from '../components/ProjectCard'
+import ProjectRows from '../components/ProjectRows'
 import PostList from '../components/PostList'
 import SocialCards from '../components/SocialCards'
 
@@ -67,22 +67,24 @@ const Home = () => {
             <Link className='text-link' to='/projects'>View all projects <Icon name='arrow' size={16} /></Link>
           </div>
           <div className='bento'>
-            <ProjectCard project={projects[0]} wide />
-            <ProjectCard project={projects[1]} />
-            <ProjectCard project={projects[2]} />
-            <article className='card project reveal span-8'>
-              <Link to='/garage#e36' aria-label='See the E36'>
-                <Media hoverPhoto={e36.photo} art={e36.art} className='project__media' />
-              </Link>
-              <div className='card__body card__body--row'>
-                <div>
-                  <span className='stamp'>Garage</span>
-                  <h3 className='amber'>The E36 Restoration</h3>
-                  <p>{e36.text}</p>
-                </div>
-                <Link className='btn btn--outline' to='/garage#e36'>Open the garage</Link>
-              </div>
-            </article>
+            <ProjectRows
+              projects={projects}
+              extras={[
+                <article className='card project reveal span-4' key='e36'>
+                  <Link to='/garage#e36' aria-label='See the E36'>
+                    <Media hoverPhoto={e36.photo} art={e36.art} className='project__media' />
+                  </Link>
+                  <div className='card__body'>
+                    <div>
+                      <span className='stamp'>Garage</span>
+                      <h3 className='amber'>The E36 Restoration</h3>
+                      <p>{e36.text}</p>
+                    </div>
+                    <Link className='btn btn--outline' to='/garage#e36'>Open the garage</Link>
+                  </div>
+                </article>,
+              ]}
+            />
           </div>
         </div>
       </section>
