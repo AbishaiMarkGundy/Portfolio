@@ -93,15 +93,17 @@ export const projects = [
     demo: 'https://jetwall-demo.netlify.app',
   },
   {
-    name: 'plumber-app',
+    name: 'PipeCraft',
     size: 'big',
-    category: 'Home Improvement',
+    category: 'Construction Tech',
     description:
-      'A 3D plumbing layout builder in the browser. Lay out pipe, fittings and fixtures, get a priced parts list for Home Depot, Lowe’s and Menards, run code-style checks for open ends and drain slope, or ask an AI assistant to lay out a whole bathroom from one sentence. Paid plans run on Stripe.',
+      'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. A Claude assistant designs and prices the job from one sentence: 3 free prompts a month with an account, more on Pro and Ultimate plans billed with Stripe subscriptions and metered usage.',
     stack: ['TypeScript', 'React', 'Three.js', 'Claude API', 'Stripe'],
-    art: 'pipes',
-    photo: null,
+    art: 'pipe',
+    photo: '/images/pipecraft.jpg',
+    video: '/videos/pipecraft-demo.mp4',
     sourceCode: null, // repo is private
+    demo: 'https://pipecraft-demo.netlify.app',
   },
   {
     name: 'receipt-dle',

@@ -3,7 +3,7 @@ import Icon from './Icon'
 
 const ProjectCard = ({ project, wide }) => (
   <article className={`card project ${wide ? 'span-8' : 'span-4'}`}>
-    <Media photo={project.photo} art={project.art} alt={project.name} className='project__media' />
+    <Media photo={project.photo} video={project.video} art={project.art} alt={project.name} className='project__media' />
     <div className='card__body'>
       <span className='stamp'>{project.category}</span>
       <h3>{project.name}</h3>

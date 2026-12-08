@@ -192,16 +192,14 @@ const Cymbal = () => (
   </Svg>
 )
 
-const Pipes = () => (
+const Pipe = () => (
   <Svg w={320} h={230}>
-    <path d='M40 60H150V150H270' fill='none' stroke={AMBER} strokeWidth='10' strokeLinejoin='round' opacity='.85' />
-    <path d='M150 105H230V40' fill='none' stroke={BLUE} strokeWidth='10' strokeLinejoin='round' opacity='.85' />
-    <path d='M90 60V200' fill='none' stroke={MUTED} strokeWidth='10' />
-    {[[150, 60], [150, 150], [150, 105], [230, 105], [90, 60]].map(([x, y]) => (
-      <rect key={`${x}-${y}`} x={x - 10} y={y - 10} width='20' height='20' rx='3' fill='#202020' stroke={MUTED} strokeWidth='2' />
-    ))}
-    <circle cx='270' cy='150' r='6' fill={AMBER} />
-    <circle cx='230' cy='40' r='6' fill={BLUE} />
+    <path d='M40 160H150A40 40 0 0 0 190 120V40' fill='none' stroke={BLUE} strokeWidth='16' strokeLinecap='round' opacity='.85' />
+    <path d='M150 160H230' stroke={AMBER} strokeWidth='16' strokeLinecap='round' />
+    <rect x='138' y='146' width='24' height='28' rx='4' fill='#202020' stroke={BLUE} strokeWidth='2' />
+    <rect x='176' y='96' width='28' height='24' rx='4' fill='#202020' stroke={BLUE} strokeWidth='2' />
+    <circle cx='262' cy='160' r='16' fill='#202020' stroke={GREEN} strokeWidth='2' />
+    <text x='262' y='165' fill={GREEN} fontSize='13' textAnchor='middle'>$</text>
   </Svg>
 )
 
@@ -223,7 +221,7 @@ const Receipt = () => (
   </Svg>
 )
 
-const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipes: Pipes, receipt: Receipt }
+const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe, receipt: Receipt }
 
 const Art = ({ name }) => {
   const Drawing = art[name]
