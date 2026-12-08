@@ -68,7 +68,7 @@ const Home = () => {
           </div>
           <div className='bento'>
             <ProjectRows
-              projects={projects}
+              projects={projects.filter((p) => p.featured)}
               extras={[
                 <article className='card project reveal span-4' key='e36'>
                   <Link to='/garage#e36' aria-label='See the E36'>

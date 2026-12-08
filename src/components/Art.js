@@ -221,7 +221,66 @@ const Receipt = () => (
   </Svg>
 )
 
-const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe, receipt: Receipt }
+const Server = () => (
+  <Svg w={320} h={230}>
+    <rect x='100' y='20' width='120' height='190' rx='6' fill='#0e0e0e' stroke={MUTED} strokeWidth='2' />
+    {[40, 80, 120, 160].map((y, i) => (
+      <g key={y}>
+        <rect x='114' y={y} width='92' height='28' rx='3' fill='#202020' stroke={BLUE} strokeWidth='1.5' opacity='.8' />
+        <circle cx='126' cy={y + 14} r='3' fill={i === 0 ? GREEN : BLUE} />
+        {[150, 162, 174, 186].map((x) => <path key={x} d={`M${x} ${y + 8}V${y + 20}`} stroke={MUTED} strokeWidth='2' />)}
+      </g>
+    ))}
+    <path d='M60 200H260' stroke={MUTED} strokeWidth='2' />
+    <path d='M244 34L262 46V64C262 76 254 84 244 88C234 84 226 76 226 64V46Z' fill='#202020' stroke={AMBER} strokeWidth='2' />
+  </Svg>
+)
+
+const Globe = () => (
+  <Svg w={320} h={230}>
+    <circle cx='160' cy='118' r='82' fill='#0e0e0e' stroke={BLUE} strokeWidth='2' />
+    <ellipse cx='160' cy='118' rx='38' ry='82' fill='none' stroke={BLUE} opacity='.4' />
+    <path d='M78 118H242M88 78H232M88 158H232' stroke={BLUE} opacity='.3' />
+    <path d='M92 70C140 20 220 40 236 96' fill='none' stroke={AMBER} strokeWidth='2' strokeDasharray='5 5' />
+    <circle cx='92' cy='70' r='5' fill={AMBER} />
+    <g transform='translate(236 96) rotate(70)'><path d='M0 -10L6 8L0 4L-6 8Z' fill={AMBER} /></g>
+    <g transform='translate(246 168)'>
+      <circle r='20' fill='#202020' stroke={GREEN} strokeWidth='2' />
+      <text y='5' fill={GREEN} fontSize='14' textAnchor='middle'>$</text>
+    </g>
+  </Svg>
+)
+
+const treeNodes = [[160, 36], [100, 96], [220, 96], [70, 156], [130, 156], [190, 156], [250, 156]]
+const Tree = () => (
+  <Svg w={320} h={230}>
+    {[[0, 1, '0'], [0, 2, '1'], [1, 3, '0'], [1, 4, '1'], [2, 5, '0'], [2, 6, '1']].map(([a, b, bit]) => (
+      <g key={`${a}-${b}`}>
+        <path d={`M${treeNodes[a][0]} ${treeNodes[a][1]}L${treeNodes[b][0]} ${treeNodes[b][1]}`} stroke={BLUE} strokeWidth='1.5' opacity='.5' />
+        <text x={(treeNodes[a][0] + treeNodes[b][0]) / 2 + (bit === '0' ? -10 : 10)} y={(treeNodes[a][1] + treeNodes[b][1]) / 2} fill={AMBER} fontSize='11' textAnchor='middle'>{bit}</text>
+      </g>
+    ))}
+    {treeNodes.map(([x, y], i) => (
+      <circle key={i} cx={x} cy={y} r={i < 3 ? 12 : 16} fill='#202020' stroke={i < 3 ? MUTED : BLUE} strokeWidth='2' />
+    ))}
+    {['e', 't', 'a', 'o'].map((c, i) => <text key={c} x={treeNodes[i + 3][0]} y='161' fill={BLUE} fontSize='13' textAnchor='middle'>{c}</text>)}
+    <text x='160' y='208' fill={MUTED} fontSize='11' textAnchor='middle'>e=00 t=01 a=10 o=11</text>
+  </Svg>
+)
+
+const Phone = () => (
+  <Svg w={320} h={230}>
+    <rect x='112' y='14' width='96' height='202' rx='14' fill='#0e0e0e' stroke={MUTED} strokeWidth='2' />
+    <circle cx='160' cy='64' r='16' fill='#202020' stroke={BLUE} strokeWidth='2' />
+    <rect x='126' y='98' width='68' height='18' rx='4' fill='#202020' stroke={MUTED} />
+    <rect x='126' y='124' width='68' height='18' rx='4' fill='#202020' stroke={MUTED} />
+    <text x='134' y='137' fill={MUTED} fontSize='10'>••••••</text>
+    <rect x='126' y='154' width='68' height='20' rx='10' fill={AMBER} opacity='.85' />
+    <path d='M150 200H170' stroke={MUTED} strokeWidth='3' strokeLinecap='round' />
+  </Svg>
+)
+
+const art = { inlineSix: InlineSix, tach: Tach, stream: Stream, terminal: Terminal, graph: Graph, lidar: Lidar, cymbal: Cymbal, pipe: Pipe, receipt: Receipt, server: Server, globe: Globe, tree: Tree, phone: Phone }
 
 const Art = ({ name }) => {
   const Drawing = art[name]
