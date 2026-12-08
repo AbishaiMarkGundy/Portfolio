@@ -17,6 +17,18 @@ const Header = () => {
 
   useEffect(() => setOpen(false), [pathname])
 
+  // While the phone menu is open: the page behind can't scroll, and Escape closes it.
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (e) => e.key === 'Escape' && setOpen(false)
+    document.body.classList.add('menu-open')
+    document.addEventListener('keydown', close)
+    return () => {
+      document.body.classList.remove('menu-open')
+      document.removeEventListener('keydown', close)
+    }
+  }, [open])
+
   return (
     <header className='nav'>
       <div className='wrap nav__inner'>
@@ -27,6 +39,10 @@ const Header = () => {
               {label}
             </NavLink>
           ))}
+          <div className='nav__extra'>
+            <a className='btn btn--primary' href={site.resume} target='_blank' rel='noreferrer'>Resume <Icon name='download' /></a>
+            <a className='btn btn--ghost' href={site.github}>GitHub <Icon name='terminal' /></a>
+          </div>
         </nav>
         <a className='btn btn--primary btn--small nav__github' href={site.github}>GitHub</a>
         <button
@@ -40,6 +56,7 @@ const Header = () => {
           <Icon name={open ? 'close' : 'menu'} />
         </button>
       </div>
+      {open && <div className='nav__backdrop' aria-hidden='true' onClick={() => setOpen(false)} />}
     </header>
   )
 }
