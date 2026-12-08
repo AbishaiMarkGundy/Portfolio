@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import { site } from './portfolio'
@@ -31,7 +31,9 @@ test.each([
 
 test('home and about link to the resume', () => {
   const { unmount } = renderAt('/')
-  expect(screen.getByRole('link', { name: 'Resume' }).getAttribute('href')).toBe(site.resume)
+  const links = screen.getAllByRole('link', { name: 'Resume' }) // intro button and phone menu
+  expect(links.length).toBe(2)
+  for (const a of links) expect(a.getAttribute('href')).toBe(site.resume)
   unmount()
   renderAt('/about')
   expect(screen.getByRole('link', { name: /download resume/i }).getAttribute('href')).toBe(site.resume)
@@ -104,4 +106,25 @@ test('home shows only the featured projects', () => {
 test('every project has a drawing', () => {
   const { container } = renderAt('/projects')
   for (const media of container.querySelectorAll('.project__media')) expect(media.querySelector('svg, img, video')).not.toBeNull()
+})
+
+test('phone menu: opens with a backdrop, locks page scroll, closes on backdrop tap or Escape', () => {
+  const { container } = renderAt('/')
+  const toggle = screen.getByRole('button', { name: 'Menu' })
+  fireEvent.click(toggle)
+  expect(toggle.getAttribute('aria-expanded')).toBe('true')
+  expect(document.body.classList.contains('menu-open')).toBe(true)
+  fireEvent.click(container.querySelector('.nav__backdrop'))
+  expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  expect(document.body.classList.contains('menu-open')).toBe(false)
+  fireEvent.click(toggle)
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  expect(container.querySelector('.nav__backdrop')).toBeNull()
+})
+
+test('home puts the intro heading before the hero panels', () => {
+  const { container } = renderAt('/')
+  const top = container.querySelector('.home-top')
+  expect(top.firstElementChild.querySelector('h1')).not.toBeNull()
 })
