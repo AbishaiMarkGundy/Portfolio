@@ -10,7 +10,7 @@ const Projects = () => {
     <div className='wrap page'>
       <header className='page__head'>
         <h1>Technical Projects & <em>Engineering Builds.</em></h1>
-        <p className='lede'>Operating systems, search, and autonomous robotics, built from the ground up.</p>
+        <p className='lede'>Products, developer tools, games, and the systems work behind them, built from the ground up.</p>
       </header>
 
       <div className='bento'>

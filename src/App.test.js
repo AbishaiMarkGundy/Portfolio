@@ -88,5 +88,20 @@ test('home shows every project: big ones two-thirds wide, small ones one-third',
 test('project rows alternate: big then small, then small then big', () => {
   const { container } = renderAt('/projects')
   const names = [...container.querySelectorAll('.bento > .card')].map((el) => el.querySelector('h2, h3').textContent)
-  expect(names).toEqual(['Cymbal.com', 'PintOS', 'F1Tenth Autonomous Car', 'jetwall', 'PipeCraft', 'Web Spider & PageRank', 'More on GitHub', 'receipt-dle'])
+  expect(names).toEqual([
+    'Cymbal.com', 'PintOS', 'F1Tenth Autonomous Car', 'jetwall', 'PipeCraft', 'Web Spider & PageRank', 'Huffman Encoder', 'receipt-dle',
+    'Talos Prime', 'Text Categorization', 'Relevance Feedback', 'TripTab', 'Flutter Login Tool', 'Cookies & Web Attacks Lab', 'More on GitHub',
+  ])
+})
+
+test('home shows only the featured projects', () => {
+  renderAt('/')
+  screen.getByRole('heading', { name: 'receipt-dle' })
+  expect(screen.queryByRole('heading', { name: 'Talos Prime' })).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'TripTab' })).toBeNull()
+})
+
+test('every project has a drawing', () => {
+  const { container } = renderAt('/projects')
+  for (const media of container.querySelectorAll('.project__media')) expect(media.querySelector('svg, img, video')).not.toBeNull()
 })

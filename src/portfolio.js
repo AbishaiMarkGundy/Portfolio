@@ -13,7 +13,7 @@ export const site = {
   handle: '@motolonghorn',
 }
 
-// Projects: `size` is 'big' (two-thirds width) or 'small' (one-third) on the Projects page.
+// Projects: `size` is 'big' (two-thirds width) or 'small' (one-third). `featured` ones also show on the home page.
 // `photo` replaces the illustration named by `art`; leave it null to keep the art.
 // `hoverPhoto` keeps the illustration and fades to the photo on hover or focus.
 
@@ -71,6 +71,7 @@ export const projects = [
   {
     name: 'Cymbal.com',
     size: 'big',
+    featured: true,
     category: 'Marketplace',
     description:
       'Helps people interested in music equipment find the best deals. It tracks live used and B-stock listings for cymbals, drums, guitars, pedals and amps, scores each one against what that exact model has recently sold for, and includes an AI agent connection (MCP server) for shopping from chat.',
@@ -83,6 +84,7 @@ export const projects = [
   {
     name: 'jetwall',
     size: 'big',
+    featured: true,
     category: 'Developer Tools',
     description:
       'A free, open-source PR workspace for GitHub teams: a review inbox, a sprint board, a ranked merge queue, team insights, Slack nudges and daily digests that tag the right people, teams that own their repos, and shared team settings with approvals and a change history. It is built on GitHub’s GraphQL API with no database, and ships as a web app and a desktop app for macOS and Windows.',
@@ -95,6 +97,7 @@ export const projects = [
   {
     name: 'PipeCraft',
     size: 'big',
+    featured: true,
     category: 'Construction Tech',
     description:
       'A plumbing design app for plumbers and remodelers. Lay out a bathroom or kitchen in 3D with parts that fit together the way they do on the job, and get a parts list priced at Home Depot, Lowe’s and Menards. A Claude assistant designs and prices the job from one sentence: 3 free prompts a month with an account, more on Pro and Ultimate plans billed with Stripe subscriptions and metered usage.',
@@ -108,6 +111,7 @@ export const projects = [
   {
     name: 'receipt-dle',
     size: 'big',
+    featured: true,
     category: 'Daily Game',
     description:
       'A daily guessing game. Each day a receipt belongs to someone famous, from fairy tales, myth or history, and it prints one more line for every wrong guess until you name who it belongs to. Results copy as a shareable emoji grid. It is a static site with no accounts or backend.',
@@ -120,6 +124,7 @@ export const projects = [
   {
     name: 'PintOS',
     size: 'small',
+    featured: true,
     category: 'Operating Systems',
     description:
       'A full operating system built from Stanford’s PintOS shell code: virtual memory, a filesystem, threads, multi-threaded processes, user and kernel modes, and custom commands.',
@@ -131,6 +136,7 @@ export const projects = [
   {
     name: 'F1Tenth Autonomous Car',
     size: 'small',
+    featured: true,
     category: 'Robotics',
     description:
       'A small-scale racecar that navigates any building it is placed in, with obstacle detection and avoidance, steering, and speed control.',
@@ -142,11 +148,88 @@ export const projects = [
   {
     name: 'Web Spider & PageRank',
     size: 'small',
+    featured: true,
     category: 'Search',
     description:
       'Crawls a domain, builds a corpus of text documents, and serves a custom PageRank-based search engine over it.',
     stack: ['Java'],
     art: 'graph',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Talos Prime',
+    size: 'big',
+    category: 'Startup',
+    description:
+      'The launch site for Talos Prime, a sealed, turnkey AI server that sits inside a healthcare or law office so private data never leaves the building. It has a countdown to the January 30, 2027 launch and a waitlist sign-up.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Netlify Forms'],
+    art: 'server',
+    photo: null,
+    sourceCode: null, // repo is private
+    demo: 'https://talos-prime.netlify.app',
+  },
+  {
+    name: 'TripTab',
+    size: 'big',
+    category: 'Travel',
+    description:
+      'A group expense tracker for international trips. Members join with a code, log expenses in any currency with live conversion, scan receipts with AI, split costs by adult, child, senior or veteran rates, cover each other as sponsors, and settle up through Venmo, PayPal or Zelle. It runs on the web, iOS and Android.',
+    stack: ['TypeScript', 'React', 'Firebase', 'Gemini API', 'Capacitor'],
+    art: 'globe',
+    photo: null,
+    sourceCode: null, // repo is private
+  },
+  {
+    name: 'Huffman Encoder',
+    size: 'small',
+    category: 'Compression',
+    description: 'A custom Huffman encoder that compresses both text documents and music files.',
+    stack: ['Java'],
+    art: 'tree',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Text Categorization',
+    size: 'small',
+    category: 'Machine Learning',
+    description:
+      'Sorts thousands of documents from any corpus or set of websites into categories with supervised learning, using k-nearest neighbours, Rocchio and naive Bayes classifiers.',
+    stack: ['Java'],
+    art: 'graph',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Relevance Feedback',
+    size: 'small',
+    category: 'Search',
+    description:
+      'Takes feedback from users on search and categorization results and uses it to classify documents more accurately.',
+    stack: ['Java'],
+    art: 'terminal',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Flutter Login Tool',
+    size: 'small',
+    category: 'Mobile',
+    description: 'A sign-in flow for a mobile social media app, built in Flutter for iOS and Android.',
+    stack: ['Dart', 'Flutter'],
+    art: 'phone',
+    photo: null,
+    sourceCode: null,
+  },
+  {
+    name: 'Cookies & Web Attacks Lab',
+    size: 'small',
+    category: 'Security',
+    description:
+      'A web server lab on how browser cookies work, and how cross-site scripting (XSS) and cross-site request forgery (CSRF) attacks abuse them.',
+    stack: ['Python'],
+    art: 'terminal',
     photo: null,
     sourceCode: null,
   },
