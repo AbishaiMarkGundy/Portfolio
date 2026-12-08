@@ -115,6 +115,7 @@ export const projects = [
     art: 'receipt',
     photo: null,
     sourceCode: null, // repo is private
+    demo: 'https://receipt-dle.netlify.app',
   },
   {
     name: 'PintOS',
