@@ -84,3 +84,9 @@ test('home shows every project: big ones two-thirds wide, small ones one-third',
   for (const name of ['Cymbal.com', 'jetwall', 'PipeCraft', 'receipt-dle']) expect(card(name).classList.contains('span-8')).toBe(true)
   for (const name of ['PintOS', 'F1Tenth Autonomous Car', 'Web Spider & PageRank']) expect(card(name).classList.contains('span-4')).toBe(true)
 })
+
+test('project rows alternate: big then small, then small then big', () => {
+  const { container } = renderAt('/projects')
+  const names = [...container.querySelectorAll('.bento > .card')].map((el) => el.querySelector('h2, h3').textContent)
+  expect(names).toEqual(['Cymbal.com', 'PintOS', 'F1Tenth Autonomous Car', 'jetwall', 'PipeCraft', 'Web Spider & PageRank', 'More on GitHub', 'receipt-dle'])
+})
