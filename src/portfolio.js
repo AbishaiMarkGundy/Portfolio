@@ -79,7 +79,7 @@ export const projects = [
     art: 'cymbal',
     photo: null,
     sourceCode: null, // repo is private
-    demo: 'https://cymbal-com.netlify.app',
+    demo: 'https://cymbal-com.vercel.app',
   },
   {
     name: 'jetwall',
@@ -92,7 +92,7 @@ export const projects = [
     art: 'terminal',
     photo: '/images/jetwall.jpg',
     sourceCode: 'https://github.com/AbishaiMarkGundy/jetwall',
-    demo: 'https://jetwall-demo.netlify.app',
+    demo: 'https://jetwall-demo.vercel.app',
   },
   {
     name: 'PipeCraft',
@@ -106,7 +106,7 @@ export const projects = [
     photo: '/images/pipecraft.jpg',
     video: '/videos/pipecraft-demo.mp4',
     sourceCode: null, // repo is private
-    demo: 'https://pipecraft-demo.netlify.app',
+    demo: 'https://pipecraft-demo.vercel.app',
   },
   {
     name: 'receipt-dle',
@@ -119,7 +119,7 @@ export const projects = [
     art: 'receipt',
     photo: null,
     sourceCode: null, // repo is private
-    demo: 'https://receipt-dle.netlify.app',
+    demo: 'https://receipt-dle.vercel.app',
   },
   {
     name: 'PintOS',
@@ -167,7 +167,7 @@ export const projects = [
     art: 'server',
     photo: null,
     sourceCode: null, // repo is private
-    demo: 'https://talos-prime.netlify.app',
+    demo: 'https://talos-prime.vercel.app',
   },
   {
     name: 'TripTab',
@@ -407,7 +407,7 @@ export const posts = [
       },
       '## Who it is for',
       'I am hoping jetwall helps my own team at GM. I am also building it for the startups I am working on with other developers. Any team that uses AI to write code faster will run into the same problem sooner or later.',
-      'It is free and open source. You can [try the live demo](https://jetwall-demo.netlify.app), which runs on sample data plus a read-only snapshot of real pull requests from well-known open-source projects, or find the code on [GitHub](https://github.com/AbishaiMarkGundy/jetwall).',
+      'It is free and open source. You can [try the live demo](https://jetwall-demo.vercel.app), which runs on sample data plus a read-only snapshot of real pull requests from well-known open-source projects, or find the code on [GitHub](https://github.com/AbishaiMarkGundy/jetwall).',
       'AI made writing code faster. Now reviewers have to keep up.',
     ],
   },
