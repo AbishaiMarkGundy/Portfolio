@@ -49,14 +49,14 @@ test('projects page links the jetwall source', () => {
   renderAt('/projects')
   screen.getByRole('heading', { name: 'jetwall' })
   expect(screen.getAllByRole('link', { name: /view source/i }).map((a) => a.getAttribute('href'))).toContain('https://github.com/AbishaiMarkGundy/jetwall')
-  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://jetwall-demo.netlify.app')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://jetwall-demo.vercel.app')
 })
 
 test('projects page links the live Cymbal.com site', () => {
   renderAt('/projects')
   screen.getByRole('heading', { name: 'Cymbal.com' })
   screen.getByText(/find the best deals/i)
-  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal-com.netlify.app')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal-com.vercel.app')
 })
 
 test('projects page shows PipeCraft with its demo video and live link', () => {
@@ -65,7 +65,7 @@ test('projects page shows PipeCraft with its demo video and live link', () => {
   const video = container.querySelector('video[src="/videos/pipecraft-demo.mp4"]')
   expect(video).not.toBeNull()
   expect(video.getAttribute('poster')).toBe('/images/pipecraft.jpg')
-  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://pipecraft-demo.netlify.app')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://pipecraft-demo.vercel.app')
 })
 
 test('jetwall post shows the light streaks picture', () => {
