@@ -79,7 +79,7 @@ export const projects = [
     art: 'cymbal',
     photo: null,
     sourceCode: null, // repo is private
-    demo: 'https://cymbal-com.vercel.app',
+    demo: 'https://cymbal.com',
   },
   {
     name: 'jetwall',
