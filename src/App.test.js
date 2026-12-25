@@ -56,7 +56,7 @@ test('projects page links the live Cymbal.com site', () => {
   renderAt('/projects')
   screen.getByRole('heading', { name: 'Cymbal.com' })
   screen.getByText(/find the best deals/i)
-  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal-com.vercel.app')
+  expect(screen.getAllByRole('link', { name: /live demo/i }).map((a) => a.getAttribute('href'))).toContain('https://cymbal.com')
 })
 
 test('projects page shows PipeCraft with its demo video and live link', () => {
